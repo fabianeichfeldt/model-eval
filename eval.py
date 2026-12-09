@@ -59,6 +59,11 @@ def cmd_run(a):
                 else:
                     os.makedirs(ws)
                 res = run_fn(cfg, prompt, ws, a.timeout)
+                if res["meta"].get("api_error") and not res["meta"].get("models_used"):
+                    # Usage limit, auth or API outage: not the model's fault. Do not record it as a failed run.
+                    print(f"  {name} run {n}: ABORT infrastructure error ({res['meta']['api_error']}): "
+                          f"{res['reply'][:120]}", flush=True)
+                    return 3
                 auto = checks.run_check(tdir, ws)
                 out = os.path.join(batch, "outputs", name, f"run-{n}")
                 os.makedirs(out)

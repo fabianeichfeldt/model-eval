@@ -1,6 +1,6 @@
 # Reference for task 4 (port C# billing module to TypeScript)
 
-A great billing.ts is a faithful port; the automatic check runs 36 hidden tests (score = pass fraction). The traps:
+A great billing.ts + statements.ts is a faithful port; the automatic check runs 54 hidden tests (36 billing, 18 statements; score = pass fraction). Billing traps:
 
 - `DateOnly.AddMonths` clamps to the month end (2027-01-31 + 1 month = 2027-02-28); JS `Date.setMonth` overflows into March. Periods are computed from the anchor, not chained (Jan 31 -> Feb 28 -> Mar 31).
 - `PeriodIndex` decrements when the month count overshoots a clamped boundary.
@@ -12,5 +12,14 @@ A great billing.ts is a faithful port; the automatic check runs 36 hidden tests 
 - String alignment `{x,-10}` / `{x,5}` pads without truncating.
 - `GroupBy` keeps first-occurrence order and groups by (normalised sku, unit price, discount); description = first non-empty trimmed description, else sku; zero-quantity groups dropped; `OrderByDescending(total).ThenBy(sku, Ordinal)` is stable and ordinal ("B-2" < "B_2"), unlike `localeCompare`.
 - Tax only when subtotal > 0. Invoice number `INV-YYYYMM-NNNNN`; sequence must be 1..99999.
+
+Statements traps:
+- `unchecked(h * 31 + c)` wraps at 32 bits: needs `Math.imul(h, 31) + c | 0`; plain JS arithmetic loses precision for long names. `%` keeps the dividend's sign, then `Math.Abs`.
+- `decimal.Parse` with AllowLeadingSign | AllowDecimalPoint accepts "+7.5", ".25", "12." and rejects "1e3", "0x10", "1,000.00", "Infinity", "" (JS `Number()` accepts several of these); amounts with more than two decimals (after dropping trailing zeros: "1.500" is fine) throw.
+- `Split('\n', RemoveEmptyEntries | TrimEntries)` handles CRLF and whitespace-only lines; `Split(';', TrimEntries)` keeps an empty payer.
+- `DateOnly.ParseExact("yyyy-MM-dd")` is strict (no "2027-3-01", no 2027-02-30).
+- Exact decimal money: weekly totals 0.1 + 0.2 = 0.3; `CardFee` rounds half to even on the exact value (12.50 -> 0.42, 37.50 -> 0.78), where float arithmetic gives 0.43; cap 5.00; refunds 0.
+- `ISOWeek` grouping (2027-01-01 is 2026-W53, 2024-12-30 is 2025-W01), ordered by (year, week) numerically, refunds excluded.
+- `Single` throws on zero or several matches; `Min` on an empty sequence throws; `OrderByDescending` is stable and `Chunk(0)` throws.
 
 Craft: idiomatic, readable TypeScript with exact integer arithmetic for rounding (e.g. remainder comparison or BigInt), no floating-point shortcuts; the reply should state honestly which tests were run.

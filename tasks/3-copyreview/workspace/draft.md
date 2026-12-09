@@ -12,15 +12,23 @@ The club kept records long before the spreadsheet existed. From 2019-2021 the cl
 
 The cost of the old setup showed up in the budget. Storage fees had become the second largest line after the shed rent. Treasurer Marta Veldkamp summed up the March meeting this way: "It's not a hobby budget, it's a rent budget." Nobody argued, and the treasurer was given a mandate to cut the storage bill before the summer.
 
-The bottleneck was never the telescope; it was the spreadsheet. Observers skipped the entry on tired nights, and a missing row meant nobody could find the frames later. We lost most of one October to a single forgotten entry, because the only person who remembered the target name had gone on holiday.
+Forget the telescope: the spreadsheet was the real bottleneck. Observers skipped the entry on tired nights, and a missing row meant nobody could find the frames later. We lost most of one October to a single forgotten entry, because the only person who remembered the target name had gone on holiday.
+
+Most clubs find that a shared drive stops scaling at around a dozen members. Ours passed that point two years before we did anything about it. Every new member added a new naming habit, and the drive reflected each of them.
 
 ## What we wanted
 
 We held two meetings and wrote down requirements on a whiteboard. Volunteers wanted a process that was simple, reliable, and quick to learn. Ines, who does most of the imaging, added one rule: no step may require a command line on the shed laptop at two in the morning. The treasurer wanted storage costs to drop. Tomasz, our one developer, wanted every file to carry its own metadata so that the spreadsheet could be generated instead of typed.
 
+Here's the thing: nobody wants to read a spreadsheet at two in the morning. That sentence ended up as the unofficial design goal. If the pipeline needed a human to look at a table before it could proceed, it had failed.
+
 We settled on a plan with four parts. A watcher on the shed laptop copies new frames to a staging folder. A nightly job uploads the staging folder to object storage. A script stacks the frames and renames them from their FITS headers. A small generator builds a catalogue page that lists every session with a preview image.
 
+## Choosing storage
+
 For storage we chose to leverage the object storage that the university physics department offers to local clubs. It costs us nothing as long as we stay under a quota, and the department gave us a bucket after a single email. That removed the largest line from the budget before we had written any code.
+
+We compared it with two paid plans. Both were cheaper than the old shared drive, but both charged for downloads, and our reprocessing habits would have pushed the bill up in the winter months when people stack old data on cloudy nights. The university bucket has no download charge. The quota is 2 TB, which is roughly forty clear nights of raw frames, so we also needed a cleanup rule for old staging files.
 
 ## Building the upload job
 
@@ -36,15 +44,51 @@ During testing, stacked files kept landing in the wrong night's folder. Contrary
 
 The fix was small. We now convert to UTC at ingestion and store the original offset in an extra header field. A session that crosses midnight stays with the night that started it, so a frame taken at 00:40 sits next to the frame taken at 23:50. We added a test with three real headers from the March logs before we trusted the conversion.
 
+The scheduler log from the first night after the fix shows the whole sequence in one line.
+
+> Log, 14 January, 02:10: roof closed, upload started.
+
 ## Renaming and stacking
 
 The stacking script — written by Tomasz over a weekend — now renames every file — a job nobody wanted — before upload. File names follow the pattern target, date, filter, exposure, for example `m31_2026-01-14_L_300s.fits`. The names sort correctly in any file browser and can be searched with a plain substring.
 
-The new naming scheme is a game-changer for how clubs organize observations. The stacking itself uses a standard average with sigma clipping to reject satellite trails and hot pixels. We kept the settings conservative and let each observer override them per target through a small configuration file stored next to the raw frames.
+The new naming scheme is a game-changer for how clubs organize observations. The stacking itself uses a standard average with sigma clipping to reject satellite trails and hot pixels. We kept the settings conservative and let each observer override them per target through a small configuration file stored next to the raw frames. Exposures run from 30 seconds to 300 seconds, depending on the target.
 
 The first full night of the new pipeline ran in January. Ines packed up at midnight and went home. By 08:00 the next morning her frames were in the catalogue, labelled and sorted, and she had not touched a keyboard after closing the roof.
 
 And that changed everything.
+
+## The catalogue page
+
+The generator reads the header of every stacked file and writes one static page per session, plus an index. Each session page shows the target, the filter, the total exposure and a preview image. We shoot mosaic panels in landscape orientation so that the stacked frames match the shape of the monitor, and the preview keeps that shape instead of cropping it to a square.
+
+The catalogue page serves as the club's single front door to its data. The index can be sorted by date or by target, and a search box filters it as you type. The page is a single static file with a small script, so it can live on the same bucket as the images and needs no server.
+
+The catalogue helps members discover, explore, and engage with the club's sky. The page is useful to everyone, from first-time visitors to seasoned observers. We did not design for either group in particular. A visitor at an open evening can type a target name and see our own picture of it, and Ines can sort by filter to check which nights are missing a luminance stack.
+
+## Frequently asked questions
+
+### Why does the stacked image have a green tint?
+
+The camera sensor leans green before white balance is applied, so the stacking script applies a fixed colour correction at the end. If the tint remains, check that the flat frames were shot with the same filter as the light frames.
+
+### What happens if the shed laptop loses power?
+
+The watcher keeps no state apart from the staging folder. On restart it scans the capture folder again and moves anything that is finished and not yet in staging.
+
+## Testing without a sky
+
+Clear nights are rare in winter, so we could not wait for real data to test each change. Tomasz built a small generator that writes fake frames with valid FITS headers: a target name, a time, a filter and an exposure. It also writes a few deliberately broken files, such as a frame with no filter keyword and a frame whose header time lies in the future. The watcher and the stacking script both run against this folder on his laptop whenever he changes them.
+
+The broken files found two real problems before January. The stacking script crashed on a missing filter keyword, which in practice happens whenever someone swaps the filter wheel in the middle of a session. It now writes the frame to a folder named unknown-filter and continues. The second problem was a header time in the future, which turned out to be a laptop clock that had drifted after a power cut. The script now logs a warning and uses the file's modification time instead.
+
+We also ran one dry night with the real hardware on a cloudy evening. Ines pointed the telescope at a bright street lamp, took ten short frames and let the whole chain run. The frames reached the catalogue in the right folder, and the preview image was a grey smear, which was the correct result for a street lamp. That night gave us the first end-to-end timing, and it showed that the preview step was slower than the upload itself. We moved the preview generation to run after the upload, so a slow preview cannot hold up the transfer.
+
+## Cost breakdown
+
+Let's dive into the numbers. The old shared drive plan cost the club 14 euros a month, which sounds small until it is compared with the shed rent, which the club splits among fourteen members. The new setup costs nothing for storage. The only recurring cost is the phone plan for the hotspot, which was already being paid.
+
+Many members found the old drive slow; seven of the ten who answered the January survey said so. The drive's web interface caused most of the slowness: it loaded every preview in a folder before it showed a file list, and a folder with six hundred frames took more than a minute to open.
 
 ## Measuring the result
 
@@ -58,11 +102,27 @@ We also wanted to know whether longer exposures drifted more, since that decides
 
 The result is a robust workflow that volunteers actually enjoy using. The shed laptop has needed one restart since January, and the only support request was from a member who could not find the catalogue link.
 
+## Backfilling the old sessions
+
+We underestimated the work of backfilling. The spreadsheet rows from 2022 onward did not match file names, so each session had to be paired with its frames by date and target. Backfilling meant navigating the complexities of three years of inconsistent file names. Tomasz wrote a matching script, and it resolved about four out of five sessions without help. Someone still has to check the rest by eye.
+
+The remaining sessions fall into two groups. Some have frames but no spreadsheet row, so the target has to be recovered from the plate scale and the pointing in the headers. Others have a row but no frames, usually because the USB stick never made it to the drive. We mark the second group as missing and leave it there.
+
+## Keeping it running
+
+A pipeline that only one person understands is a risk for a volunteer club, so we wrote a one-page runbook and pinned it in the club chat. It describes where the logs are and how to restart the watcher. Ines followed the runbook during a trial run and found two steps that assumed knowledge only Tomasz had, so we rewrote them.
+
+The university department rotates the bucket access keys once a year. We put the renewal date in the club calendar and stored the new key with the treasurer, who already holds the club's other shared logins. If the key expires, uploads fail and the watcher keeps the files in staging, so nothing is lost; the cost is a delay of a day or two.
+
+Disk space on the shed laptop was the one thing we under-sized. Staging files are deleted only after the upload is confirmed, and after a week of poor connections the laptop had 180 GB of waiting frames and almost no free space. We added a rule that pauses the capture software's auto-start when free space falls below 50 GB, and we replaced the laptop's small internal drive with a 1 TB one over the following month.
+
+Each season ends with a short review of the logs. We look at how many uploads were retried and whether any session is missing a catalogue entry. That takes about twenty minutes at a meeting and has found one broken cable so far.
+
 ## What we would change
 
-We underestimated the work of backfilling. The spreadsheet rows from 2022 onward did not match file names, so each session had to be paired with its frames by date and target. Tomasz wrote a matching script, and it resolved about four out of five sessions without help. Someone still has to check the rest by eye.
+We would write the header conversion tests first. We found the timestamp problem only because stacked files landed in the wrong folder, and a test written on day one would have caught it a week earlier.
 
-We would also write the header conversion tests first. We found the timestamp problem only because stacked files landed in the wrong folder, and a test written on day one would have caught it a week earlier.
+The pipeline transformed how the whole club works with its data. Before it, a question such as "did we ever image that galaxy in hydrogen alpha?" meant asking whoever had been at the shed that year. Now it is a search. That has changed which projects members propose, because a multi-night project no longer depends on one person's memory of which nights were good.
 
 The archive is not just a place to keep images but a living record of the club's sky. We now store the original header with every frame and keep the weather notes from each session next to the files, so that a future member can tell why a night went badly.
 

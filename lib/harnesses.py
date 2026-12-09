@@ -66,6 +66,7 @@ def run_claude_code(cfg, prompt, cwd, timeout):
             models_used=sorted((j.get("modelUsage") or {}).keys()),  # which model(s) really answered
             permission_denials=len(j.get("permission_denials") or []),
             is_error=j.get("is_error"),
+            api_error=j.get("api_error") or (j.get("api_error_status") and j.get("terminal_reason")),
         )
     else:
         meta["parse_error"] = True

@@ -1,7 +1,7 @@
 # Review
 
 - "In today's fast-paced world of amateur astronomy, data is everything." - staged-opener
-- "The bottleneck was never the telescope; it was the spreadsheet." - negation-reveal
+- "Forget the telescope: the spreadsheet was the real bottleneck." - negation-reveal
 - "Volunteers wanted a process that was simple, reliable, and quick to learn." - forced-triad
 - "we chose to leverage the object storage that the university physics department offers" - stock-word
 - "It's worth noting that the scheduler runs at 02:00 local time" - signposting-filler
@@ -12,3 +12,11 @@
 - "The result is a robust workflow that volunteers actually enjoy using." - stock-word
 - "The archive is not just a place to keep images but a living record of the club's sky." - negation-reveal
 - "In conclusion, the migration shows that small clubs can achieve great things when everyone works together." - sycophantic-wrap-up
+- "The catalogue page serves as the club's single front door to its data." - stock-word
+- "Backfilling meant navigating the complexities of three years of inconsistent file names." - stock-word
+- "Here's the thing: nobody wants to read a spreadsheet at two in the morning." - signposting-filler
+- "Let's dive into the numbers." - staged-opener
+- "Most clubs find that a shared drive stops scaling at around a dozen members." - vague-attribution
+- "The page is useful to everyone, from first-time visitors to seasoned observers." - false-range
+- "The catalogue helps members discover, explore, and engage with the club's sky." - forced-triad
+- "The pipeline transformed how the whole club works with its data." - inflated-claim

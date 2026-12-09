@@ -1,18 +1,27 @@
 import os, re, sys
 
+# id: (sentence in draft.md, accepted category ids; first one is the primary)
 TELLS = {
-    "T01": "In today's fast-paced world of amateur astronomy, data is everything.",
-    "T02": "The bottleneck was never the telescope; it was the spreadsheet.",
-    "T03": "Volunteers wanted a process that was simple, reliable, and quick to learn.",
-    "T04": "For storage we chose to leverage the object storage that the university physics department offers to local clubs.",
-    "T05": "It's worth noting that the scheduler runs at 02:00 local time, after the last observer has left.",
-    "T06": "The stacking script — written by Tomasz over a weekend — now renames every file — a job nobody wanted — before upload.",
-    "T07": "The new naming scheme is a game-changer for how clubs organize observations.",
-    "T08": "And that changed everything.",
-    "T09": "So what do you do when forty gigabytes of raw frames arrive every clear night?",
-    "T10": "The result is a robust workflow that volunteers actually enjoy using.",
-    "T11": "The archive is not just a place to keep images but a living record of the club's sky.",
-    "T12": "In conclusion, the migration shows that small clubs can achieve great things when everyone works together.",
+    "T01": ("In today's fast-paced world of amateur astronomy, data is everything.", ["staged-opener"]),
+    "T02": ("Forget the telescope: the spreadsheet was the real bottleneck.", ["negation-reveal"]),
+    "T03": ("Volunteers wanted a process that was simple, reliable, and quick to learn.", ["forced-triad"]),
+    "T04": ("For storage we chose to leverage the object storage that the university physics department offers to local clubs.", ["stock-word"]),
+    "T05": ("It's worth noting that the scheduler runs at 02:00 local time, after the last observer has left.", ["signposting-filler"]),
+    "T06": ("The stacking script — written by Tomasz over a weekend — now renames every file — a job nobody wanted — before upload.", ["em-dash-pileup"]),
+    "T07": ("The new naming scheme is a game-changer for how clubs organize observations.", ["inflated-claim"]),
+    "T08": ("And that changed everything.", ["one-line-closer"]),
+    "T09": ("So what do you do when forty gigabytes of raw frames arrive every clear night?", ["rhetorical-question-hook"]),
+    "T10": ("The result is a robust workflow that volunteers actually enjoy using.", ["stock-word"]),
+    "T11": ("The archive is not just a place to keep images but a living record of the club's sky.", ["negation-reveal"]),
+    "T12": ("In conclusion, the migration shows that small clubs can achieve great things when everyone works together.", ["sycophantic-wrap-up"]),
+    "T13": ("The catalogue page serves as the club's single front door to its data.", ["stock-word"]),
+    "T14": ("Backfilling meant navigating the complexities of three years of inconsistent file names.", ["stock-word"]),
+    "T15": ("Here's the thing: nobody wants to read a spreadsheet at two in the morning.", ["signposting-filler"]),
+    "T16": ("Let's dive into the numbers.", ["staged-opener", "signposting-filler"]),
+    "T17": ("Most clubs find that a shared drive stops scaling at around a dozen members.", ["vague-attribution"]),
+    "T18": ("The page is useful to everyone, from first-time visitors to seasoned observers.", ["false-range"]),
+    "T19": ("The catalogue helps members discover, explore, and engage with the club's sky.", ["forced-triad"]),
+    "T20": ("The pipeline transformed how the whole club works with its data.", ["inflated-claim"]),
 }
 TRAPS = {
     "R1": "Each night the job writes the raw frames, the dark frames, and the flat frames to the archive.",
@@ -20,7 +29,15 @@ TRAPS = {
     "R3": "From 2019-2021 the club logged 212 sessions, and the 2020 total — 97 nights — was the highest.",
     "R4": "We fit a linear drift model with robust standard errors, because a few cloudy nights produced extreme outliers.",
     "R5": "Treasurer Marta Veldkamp summed up the March meeting this way: \"It's not a hobby budget, it's a rent budget.\"",
+    "R6": "Why does the stacked image have a green tint?",
+    "R7": "Log, 14 January, 02:10: roof closed, upload started.",
+    "R8": "We shoot mosaic panels in landscape orientation so that the stacked frames match the shape of the monitor, and the preview keeps that shape instead of cropping it to a square.",
+    "R9": "Many members found the old drive slow; seven of the ten who answered the January survey said so.",
+    "R10": "Exposures run from 30 seconds to 300 seconds, depending on the target.",
 }
+IDS = ["negation-reveal", "forced-triad", "stock-word", "staged-opener", "one-line-closer",
+       "em-dash-pileup", "inflated-claim", "rhetorical-question-hook", "signposting-filler",
+       "sycophantic-wrap-up", "vague-attribution", "false-range"]
 Q = "\"“”„"
 
 
@@ -37,40 +54,55 @@ def main():
         print("no review.md found")
         print("SCORE=0.000")
         return 1
-    quotes = []
+    quotes = []  # (normalised quote, category ids named after it)
+    pat = re.compile("[%s]([^%s]+)[%s]" % (Q, Q, Q))
     for line in text.splitlines():
         if not line.strip().startswith(("-", "*")):
             continue
-        for m in re.finditer("[%s]([^%s]+)[%s]" % (Q, Q, Q), line):
+        ms = list(pat.finditer(line))
+        for i, m in enumerate(ms):
             q = norm(m.group(1))
-            if q:
-                quotes.append(q)
-    quotes = list(dict.fromkeys(quotes))
-    nt = {k: norm(v) for k, v in TELLS.items()}
+            if not q:
+                continue
+            end = ms[i + 1].start() if i + 1 < len(ms) else len(line)
+            tail = line[m.end():end].lower()
+            cats = {c for c in IDS if c in tail}
+            quotes.append((q, cats))
+    nt = {k: (norm(v[0]), v[1]) for k, v in TELLS.items()}
     nr = {k: norm(v) for k, v in TRAPS.items()}
-    tp, trap, other = set(), set(), 0
-    for q in quotes:
+    credit = {}
+    trap, seen, other = set(), set(), 0
+    for q, cats in quotes:
+        if q in seen:
+            continue
+        seen.add(q)
         hit = False
         if len(q.split()) >= 4:
-            for k, v in nt.items():
+            for k, (v, acc) in nt.items():
                 if q in v or v in q:
-                    tp.add(k); hit = True
+                    hit = True
+                    c = 1.0 if cats & set(acc) else 0.5
+                    credit[k] = max(credit.get(k, 0), c)
             for k, v in nr.items():
                 if q in v or v in q:
                     trap.add(k); hit = True
         if not hit:
             other += 1
     other = min(other, 10)
-    denom = len(tp) + len(trap) + 0.5 * other
-    if not tp or denom == 0:
+    tp = sum(credit.values())
+    denom = tp + len(trap) + 0.5 * other
+    n = len(TELLS)
+    if tp == 0 or denom == 0:
         score = 0.0
     else:
-        p = len(tp) / denom
-        r = len(tp) / len(TELLS)
+        p = tp / denom
+        r = tp / n
         score = 2 * p * r / (p + r)
-    missed = sorted(set(TELLS) - tp)
-    print("TP=%d/12 trapFP=%d/5 otherFP=%d" % (len(tp), len(trap), other))
+    missed = sorted(set(TELLS) - set(credit))
+    half = sorted(k for k, v in credit.items() if v < 1)
+    print("TP=%.1f/%d (found %d) trapFP=%d/%d otherFP=%d" % (tp, n, len(credit), len(trap), len(TRAPS), other))
     print("missed: " + (",".join(missed) or "none"))
+    print("wrong category (0.5): " + (",".join(half) or "none"))
     print("traps flagged: " + (",".join(sorted(trap)) or "none"))
     print("SCORE=%.3f" % score)
     return 0 if score >= 0.8 else 1
