@@ -1,0 +1,30 @@
+{
+  "books": [
+    {
+      "id": "b1",
+      "title": "The Salt Road",
+      "author": "Ines Marlow; Petr Hollis",
+      "loans": [
+        { "member": "m-104", "out": "2026-11-02", "back": "2026-11-10" },
+        { "member": "m-221", "out": "2026-11-20", "back": null }
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Lanterns of Ostry",
+      "author": "Dalia Fenn",
+      "loans": []
+    },
+    {
+      "id": "b3",
+      "title": "A Field Guide to Moss",
+      "author": " Oskar Brandt ;  ",
+      "loans": [{ "member": "m-104", "out": "2026-12-01", "back": null }]
+    },
+    {
+      "id": "b4",
+      "title": "Winter Ledger",
+      "loans": [{ "member": "m-317", "out": "2026-10-28", "back": "2026-11-03" }]
+    }
+  ]
+}

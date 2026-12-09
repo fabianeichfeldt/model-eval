@@ -4,6 +4,11 @@ import json
 import os
 import re
 
+# Bump when the task suite is replaced. Runs record it; the leaderboard only mixes runs of the current suite.
+# v1 (2026-12): 8 easy tasks, pass/fail-ish checks; hit the ceiling (~97 for every model).
+# v2: 9 harder tasks, every checker gives partial credit (SCORE=0..1).
+SUITE_VERSION = "2"
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TASKS_DIR = os.path.join(ROOT, "tasks")
 RESULTS_DIR = os.path.join(ROOT, "results")

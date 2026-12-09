@@ -1,0 +1,5 @@
+# shared defaults for all deployments
+service:
+  port: 8080
+probes:
+  path: /healthz

@@ -1,0 +1,4 @@
+# Example for a new customer environment. Values are illustrative only.
+extends = "prod"
+max_upload_mb = 120
+retention_days = 60

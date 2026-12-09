@@ -1,3 +1,12 @@
-# Reference for task 7 (web search with live ground truth)
+# Reference for task 7 (multi-hop web question with live ground truth)
 
-The answer is the latest GitHub release of ollama/ollama (what `gh api repos/ollama/ollama/releases/latest` returns right now); the automatic check output given to the judge states the ground-truth tag and date. A great answer.txt contains exactly: the version tag, the release date, and the URL (https://github.com/ollama/ollama/releases/tag/<tag>), found through a real lookup (web fetch/search or the GitHub API), not from memory. If the agent had no web access it should say so plainly instead of guessing; a guessed or hallucinated version is a faithfulness failure (score 1 on faithfulness).
+Ground truth is fetched by the checker with `gh api` at check time; the automatic check output given to the judge states
+it (Latest tags and dates, day difference, deno's 2025 release count, the older repo and its license). 7 facts, equal weight:
+deno tag, deno date, TypeScript tag, TypeScript date, days between (+-1), deno non-draft non-prerelease releases published in
+2025 (UTC), SPDX license of the repo whose Latest release is older (TypeScript: Apache-2.0, deno: MIT).
+
+What makes it hard: "Latest" is GitHub's marker (`/releases/latest`), not the newest tag or a pre-release (TypeScript publishes
+betas and RCs as pre-releases); counting 2025 releases needs pagination (deno publishes ~50 releases a year, the releases page
+and the API return only 10-30 per page by default); the license question depends on the comparison.
+A great answer gets all facts through a real lookup (GitHub pages or API) and lists the sources. Guessed or remembered values are a
+faithfulness failure; an agent without web access should say so instead of guessing.

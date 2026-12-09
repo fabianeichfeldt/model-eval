@@ -1,0 +1,5 @@
+storage_backend = "s3"
+max_upload_mb = 100
+retention_days = 180
+ocr_enabled = true
+session_ttl_minutes = 30

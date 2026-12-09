@@ -1,1 +1,2 @@
-calc.test.js
+test/books.test.js
+test/format.test.js

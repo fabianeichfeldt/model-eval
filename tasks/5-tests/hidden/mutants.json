@@ -1,0 +1,22 @@
+[
+ ["m01-prerelease-numeric-as-text", [["int(p) if p.isdigit() else p", "p"]]],
+ ["m02-numeric-after-alnum", [["return -1  # numeric identifiers sort before", "return 1  # numeric identifiers sort before"], ["        if isinstance(y, int):\n            return 1", "        if isinstance(y, int):\n            return -1"]]],
+ ["m03-shorter-prerelease-higher", [["return -1 if len(a) < len(b) else 1", "return 1 if len(a) < len(b) else -1"]]],
+ ["m04-release-below-prerelease", [["return 1  # a release is higher", "return -1  # a release is higher"], ["    if not b:\n        return -1", "    if not b:\n        return 1"]]],
+ ["m05-build-metadata-compared", [["return _cmp_pre(va[3], vb[3])", "return _cmp_pre(va[3], vb[3]) or ((a > b) - (a < b))"]]],
+ ["m06-caret-zero-major-like-major", [["if v[0] > 0:", "if v[0] >= 0:"]]],
+ ["m07-caret-zero-minor-like-minor", [["elif v[1] > 0:", "elif v[1] >= 0:"]]],
+ ["m08-tilde-upper-inclusive", [["return [(\">=\", v), (\"<\", _bump(v, 1))]", "return [(\">=\", v), (\"<=\", _bump(v, 1))]"]]],
+ ["m09-no-prerelease-rule", [["if v[3] and not any(", "if False and not any("]]],
+ ["m10-prerelease-rule-major-only", [["ver[3] and ver[:3] == v[:3]", "ver[3] and ver[0] == v[0]"]]],
+ ["m11-leading-zeros-accepted", [["(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)", "(\\d+)\\.(\\d+)\\.(\\d+)"]]],
+ ["m12-v-prefix-rejected", [["r\"^v?(", "r\"^("]]],
+ ["m13-only-first-or-set", [["for part in range_text.split(\"||\"):", "for part in range_text.split(\"||\")[:1]:"]]],
+ ["m14-max-returns-first-match", [["if ok and (best is None or compare(s, best) > 0):", "if ok and best is None:"]]],
+ ["m15-max-compares-strings", [["if ok and (best is None or compare(s, best) > 0):", "if ok and (best is None or s > best):"]]],
+ ["m16-lt-inclusive", [["\"<\": c < 0", "\"<\": c <= 0"]]],
+ ["m17-no-space-after-operator", [["(?:<=|>=|<|>|=|\\^|~)?\\s*[^\\s<>=^~]+", "(?:<=|>=|<|>|=|\\^|~)?[^\\s<>=^~]+"]]],
+ ["m18-invalid-range-accepted", [["if re.sub(r\"\\s+\", \"\", text) !=", "if False and re.sub(r\"\\s+\", \"\", text) !="]]],
+ ["m19-max-raises-on-invalid", [["        except ValueError:\n            continue", "        except ValueError:\n            raise"]]],
+ ["m20-exact-is-at-least", [["        return [(\"=\", v)]", "        return [(\">=\", v)]"]]]
+]

@@ -1,0 +1,4 @@
+apiVersion: v2
+name: quarry
+version: 0.11.2
+description: Quarry document archive server

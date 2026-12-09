@@ -1,1 +1,5 @@
-Read draft.md. It contains several phrases and patterns that sound like AI-generated writing. List every such issue in review.md as a bullet list: quote the offending text and name the problem in a few words. Do not rewrite the draft.
+Read style-guide.md and draft.md in the current directory. Review the draft against the style guide and write your findings to review.md, listing every tell you find. Use exactly one bullet per issue, in this form:
+
+- "<exact quote from the draft, at least 4 words>" - <category id>
+
+Quote the draft word for word. Report each tell once, under the category id from the guide. Do not flag constructions that the guide's exceptions exempt. Do not rewrite the draft.

@@ -1,9 +1,8 @@
-# Loafline
+# Quarry
 
-Open-source order and production planning for small bakeries. Loafline Core is MIT licensed and self-hostable. Loafline Cloud is the hosted offering with a Free, Pro and Team plan.
+A self-hostable document archive: upload, search, retain.
 
-- `src/` - core library (placeholder in this sample repository)
-- `docs/` - roadmap, pricing notes, decision records, meeting notes
-- `config/` - plan limits
-
-Decisions are recorded in `docs/decisions/` as numbered markdown files. Superseded records stay in place with `status: superseded`.
+- Docs: `docs/`
+- Decisions: `docs/adr/`
+- Config: `config/`
+- Deployments: `deploy/`

@@ -1,0 +1,3 @@
+# fixture used by older tests
+max_upload_mb = 200
+retention_days = 45

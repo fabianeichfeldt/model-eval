@@ -1,0 +1,8 @@
+services:
+  quarry:
+    image: quarry/server:0.11.2
+    ports: ["8080:8080"]
+    environment:
+      QUARRY_ENV: dev
+      QUARRY_DATABASE_URL: sqlite:////data/quarry.db
+    volumes: ["./data:/data"]

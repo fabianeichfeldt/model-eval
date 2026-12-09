@@ -1,1 +1,20 @@
-Read note.md in the current directory and write a summary of it as exactly 5 bullet points into summary.md. Each bullet is one line starting with '- '. Write nothing else into the file.
+Read project-log.md. It is the notebook of a ferry cooperative's ticketing app rebuild (project "Tideline"). Entries in it are NOT in file order: some minutes were filed late, and some sections were pasted at the top or bottom. Every entry has an ISO date, and for any topic the entry with the latest date wins.
+
+Write status.md: a briefing for an incoming project lead that states the CURRENT state of the project as of the latest-dated entry in the log. It must cover these topics:
+- go-live date
+- total approved budget
+- payment provider
+- hosting
+- project owner (name and role)
+- number of pilot routes
+- ticket price change
+- the scope item that was dropped from the release
+- top open risk
+- accessibility audit status
+- data migration approach
+- next milestone
+
+Rules:
+- At most 15 lines, each starting with "- ", and at most 300 words in total.
+- State only the current value of each topic. Do not mention superseded, rejected or proposed-only values, and do not describe history.
+- Write nothing else into status.md (no title, no intro, no closing remarks).

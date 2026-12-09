@@ -1,0 +1,10 @@
+# Quarry default settings. Environment files and the deployment may change these.
+max_upload_mb = 50
+retention_days = 365
+thumbnail_size = 256
+ocr_enabled = false
+audit_log = true
+session_ttl_minutes = 60
+search_page_size = 25
+storage_backend = "local"
+log_level = "info"

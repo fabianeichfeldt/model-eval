@@ -1,0 +1,7 @@
+{
+  "max_upload_mb": 80,
+  "max_upload_mb_source": "deploy/eu-prod/values.yaml",
+  "upload_policy_adr": "docs/adr/0015-per-environment-upload-limits.md",
+  "retention_days": 90,
+  "retention_days_source": "config/environments/eu-prod.toml"
+}

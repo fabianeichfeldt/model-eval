@@ -1,5 +1,0 @@
-- The shared starter is fed twice daily at a 1:5:5 ratio; a 1:2:2 ratio made it too sour and slow in cold weeks.
-- Warm water (about 28 °C) and a 70/30 white/rye flour mix keep it predictable and active, with rye used only for the starter.
-- Over weekends it sleeps in the fridge at 4 °C and needs two feeds on Monday; for long closures it can be dried into flakes and re-hydrated in about three days.
-- Grey hooch just means hunger, but pink or orange streaks mean contamination and the batch must be discarded.
-- A batch was lost to chlorinated hot-tap water, so the sink now has a filter jug; open questions are a separate rye starter and summer water temperature.

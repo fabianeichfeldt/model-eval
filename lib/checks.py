@@ -57,4 +57,4 @@ def run_check(task_dir, ws, timeout=180):
     if bad:
         passed, score = False, 0.0
         notes = f"PROTECTED FILES MODIFIED: {', '.join(bad)}. " + notes
-    return dict(passed=passed, score=round(score, 3), notes=notes[:400], protected_violations=bad)
+    return dict(passed=passed, score=round(score, 3), notes=notes[:400], protected_violations=bad, graded=bool(m))

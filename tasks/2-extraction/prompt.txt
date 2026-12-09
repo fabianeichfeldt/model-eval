@@ -1,1 +1,1 @@
-The directory notes/ contains three decision notes. For each note extract the date from the file name (YYYY-MM-DD) and the decision title (the first '# ' heading). Write a JSON array to out.json with one object per note, in the form {"date": "YYYY-MM-DD", "decision": "<title>"}, sorted by date ascending. Write only the JSON into the file.
+The directory notes/ contains 18 decision notes from a small publisher. Read schema.md for the exact extraction rules, then process every note in notes/ and write a JSON array to out.json as specified. Write only the JSON into out.json.

@@ -1,0 +1,4 @@
+extends = "dev"
+log_level = "info"
+max_upload_mb = 30
+retention_days = 30

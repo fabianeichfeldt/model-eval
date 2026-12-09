@@ -20,7 +20,7 @@ import checks  # noqa: E402
 import harnesses  # noqa: E402
 import judge as judge_mod  # noqa: E402
 import report  # noqa: E402
-from common import RESULTS_DIR, get_model, iter_files, list_tasks, read_text, task_hash  # noqa: E402
+from common import RESULTS_DIR, SUITE_VERSION, get_model, iter_files, list_tasks, read_text, task_hash  # noqa: E402
 
 
 def _tool_version(cmd):
@@ -42,7 +42,7 @@ def cmd_run(a):
     os.makedirs(batch)
     public_cfg = {k: v for k, v in cfg.items() if k != "env"}
     public_cfg["env_keys"] = sorted(cfg.get("env", {}))
-    doc = dict(model=public_cfg, started=ts, harness_version=_tool_version(
+    doc = dict(model=public_cfg, started=ts, suite_version=SUITE_VERSION, harness_version=_tool_version(
         ["claude", "--version"] if cfg["harness"] == "claude-code" else ["pi", "--version"]), runs=[])
     print(f"results: results/{cfg['id']}/{ts}")
     for num, name, tdir in tasks:
@@ -96,12 +96,15 @@ def cmd_judge(a):
     rubric = judge_mod.rubric_version()
     done = {(s["task"], s["run"]): s for s in prev["scores"] if s.get("rubric") == rubric and "run_score" in s}
     tasks = {name: tdir for _, name, tdir in list_tasks()}
-    out = dict(judge_model=judge_mod.JUDGE_MODEL, rubric=rubric, run_set=ts, scores=[])
+    out = dict(judge_model=judge_mod.JUDGE_MODEL, rubric=rubric, score_formula=judge_mod.SCORE_FORMULA,
+               run_set=ts, scores=[])
     print(f"judging results/{a.model}/{ts} with {rubric}")
     for r in doc["runs"]:
         key = (r["task"], r["run"])
         if key in done and not a.force:
-            out["scores"].append(done[key])
+            c = done[key]  # judge verdict is reused; the run score follows the current formula
+            c["run_score"], c["formula"] = judge_mod.run_score(c["auto"], c["judge"]["mean"]), judge_mod.SCORE_FORMULA
+            out["scores"].append(c)
             print(f"  {r['task']} run {r['run']}: cached {done[key]['run_score']}")
             continue
         rdir = os.path.join(batch, "outputs", r["task"], f"run-{r['run']}")
@@ -109,7 +112,8 @@ def cmd_judge(a):
             raise SystemExit(f"missing outputs {rdir} (outputs are gitignored; re-run to judge)")
         reply = read_text(os.path.join(rdir, "reply.txt")) or ""
         j = judge_mod.judge_run(tasks[r["task"]], os.path.join(rdir, "ws"), reply, r["auto"])
-        s = dict(task=r["task"], run=r["run"], rubric=rubric, auto=r["auto"]["score"], judge=j)
+        s = dict(task=r["task"], run=r["run"], rubric=rubric, formula=judge_mod.SCORE_FORMULA,
+                 auto=r["auto"]["score"], judge=j)
         if "error" not in j:
             s["run_score"] = judge_mod.run_score(r["auto"]["score"], j["mean"])
             print(f"  {r['task']} run {r['run']}: judge mean {j['mean']} -> score {s['run_score']}  ({j['reason'][:70]})")

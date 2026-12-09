@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Checks every task: the reference solution must pass its checker, the untouched workspace must not,
-and protected files must be enforced. Run:  python3 -I selftest.py   (task 7 needs an authenticated `gh`)."""
+"""Checks every task: the reference solution must score >= 0.99, the untouched workspace <= 0.2,
+every checker must report a graded SCORE=, and protected files must be enforced. Run:  python3 -I selftest.py   (task 7 needs an authenticated `gh`)."""
 import os
 import shutil
 import subprocess
@@ -43,13 +43,15 @@ def main():
             ws = fresh_ws(tdir, tmp)
             apply_solution(tdir, ws)
             r = checks.run_check(tdir, ws)
-            if not r["passed"] or r["score"] < 1:
+            if not r["passed"] or r["score"] < 0.99:
                 problems.append(f"solution does not pass: {r}")
+            if not r.get("graded"):
+                problems.append("checker prints no SCORE= line (partial credit is required)")
         with tempfile.TemporaryDirectory() as tmp:
             ws = fresh_ws(tdir, tmp)
-            r = checks.run_check(tdir, ws)
-            if r["passed"] or r["score"] >= 1:
-                problems.append(f"untouched workspace passes: {r}")
+            r = r0 = checks.run_check(tdir, ws)
+            if r["passed"] or r["score"] > 0.2:
+                problems.append(f"untouched workspace scores too high: {r}")
         prot = os.path.join(tdir, "protected.txt")
         if os.path.exists(prot):
             with tempfile.TemporaryDirectory() as tmp:
@@ -61,7 +63,7 @@ def main():
                 r = checks.run_check(tdir, ws)
                 if r["passed"] or not r["protected_violations"]:
                     problems.append(f"tampering with {target} not detected: {r}")
-        print(f"{'FAIL' if problems else 'ok  '} {name}" + "".join(f"\n     {p}" for p in problems))
+        print(f"{'FAIL' if problems else 'ok  '} {name} (untouched workspace: {r0['score']})" + "".join(f"\n     {p}" for p in problems))
         failures += bool(problems)
     print("selftest:", "FAILED" if failures else "all tasks ok")
     return 1 if failures else 0

@@ -1,0 +1,8 @@
+{
+  "name": "hourglass",
+  "version": "1.4.2",
+  "private": true,
+  "type": "module",
+  "description": "Weekly hour reports for volunteer shifts",
+  "scripts": { "test": "node --test" }
+}

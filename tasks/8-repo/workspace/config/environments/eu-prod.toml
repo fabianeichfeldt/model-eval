@@ -1,0 +1,4 @@
+# EU region. Inherits everything from prod, see ADR 0014.
+extends = "prod"
+retention_days = 90
+audit_log = true

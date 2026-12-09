@@ -1,0 +1,4 @@
+# backup taken before the 0.11.0 rollout, do not use
+extends = "prod"
+max_upload_mb = 150
+retention_days = 120

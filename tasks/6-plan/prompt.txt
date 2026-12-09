@@ -1,1 +1,1 @@
-Read plan.md and execute all three steps in this project. Run the tests (node --test) at the end; they must pass. Do not edit calc.test.js.
+Read plan.md and execute all five steps in this project. Run the tests (node --test) at the end; they must pass. Do not edit the files in test/. A hidden test suite checks every step of the plan.

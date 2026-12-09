@@ -1,0 +1,20 @@
+# Helm values for the staging deployment
+replicaCount: 1
+image:
+  repository: registry.example.org/quarry/server
+  tag: "0.11.2"
+env:
+  - name: QUARRY_ENV
+    value: "staging"
+  - name: QUARRY_DATABASE_URL
+    valueFrom:
+      secretKeyRef:
+        name: quarry-db
+        key: url
+  - name: QUARRY_MAX_UPLOAD_MB
+    value: "20"
+  - name: QUARRY_RETENTION_DAYS
+    value: "14"
+resources:
+  limits:
+    memory: 1Gi

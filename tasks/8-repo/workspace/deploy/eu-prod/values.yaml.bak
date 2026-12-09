@@ -1,0 +1,6 @@
+# old values, kept for reference
+env:
+  - name: QUARRY_ENV
+    value: "eu-prod"
+  - name: QUARRY_MAX_UPLOAD_MB
+    value: "60"

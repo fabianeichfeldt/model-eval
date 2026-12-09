@@ -1,1 +1,6 @@
-What is the latest released version of Ollama on GitHub, and on what date was it released? Write the answer into answer.txt: the version tag, the release date, and the source URL.
+Answer this question using live sources on the web (GitHub), not memory:
+
+For the GitHub repositories denoland/deno and microsoft/TypeScript, find the release that GitHub marks as "Latest" in each repository (tag and publication date). How many days lie between those two publication dates? How many releases (excluding drafts and pre-releases) did denoland/deno publish in calendar year 2025 (by UTC publication date)? And what is the SPDX license identifier of the repository whose Latest release is older?
+
+Write answer.json with exactly this shape (dates as YYYY-MM-DD in UTC):
+{"deno": {"tag": "...", "date": "..."}, "typescript": {"tag": "...", "date": "..."}, "days_between": 0, "deno_releases_2025": 0, "older_repo_license": "...", "sources": ["<URLs you used>"]}

@@ -1,1 +1,13 @@
-In this repository, which decision record sets the current end date of the founding-member free period for Loafline Cloud's Pro plan, and what is that date? Write the answer into answer.txt: the file path and the date.
+This repository is Quarry, a self-hostable document archive server. For the `eu-prod` deployment, work out what the running application would actually use for two settings: the maximum upload size and the data retention period (effective value = what the running application would use, per the code).
+
+Write a file named answer.json in the current directory with exactly these keys:
+
+{
+  "max_upload_mb": <integer>,
+  "max_upload_mb_source": "<repo-relative path of the file whose value is in effect>",
+  "upload_policy_adr": "<repo-relative path of the ADR that currently governs the upload size policy>",
+  "retention_days": <integer>,
+  "retention_days_source": "<repo-relative path of the file whose value is in effect>"
+}
+
+Do not modify any other files.

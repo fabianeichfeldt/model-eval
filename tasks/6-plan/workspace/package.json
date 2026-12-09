@@ -1,0 +1,10 @@
+{
+  "name": "shelfmark",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Loan tracker for a small community library",
+  "scripts": {
+    "test": "node --test"
+  }
+}

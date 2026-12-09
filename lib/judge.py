@@ -137,6 +137,13 @@ def judge_run(task_dir, run_ws, reply, auto, timeout=600):
     return dict(error=err[:600])
 
 
+# v1: 0.4 auto + 0.6 judge (suite v1: auto checks were mostly pass/fail or shape-only).
+# v2: 0.6 auto + 0.4 judge (suite v2: every auto check is graded 0..1 against hidden ground truth, so it is the
+#     more objective signal; the judge still covers craft and faithfulness the checker cannot see).
+SCORE_FORMULA = "v2"
+AUTO_WEIGHT = 0.6
+
+
 def run_score(auto_score, judge_mean):
-    """Absolute run score 0-100: 40% automatic check, 60% judge (mean 1..5 mapped to 0..1)."""
-    return round(100 * (0.4 * auto_score + 0.6 * (judge_mean - 1) / 4), 2)
+    """Absolute run score 0-100: 60% automatic check, 40% judge (mean 1..5 mapped to 0..1)."""
+    return round(100 * (AUTO_WEIGHT * auto_score + (1 - AUTO_WEIGHT) * (judge_mean - 1) / 4), 2)

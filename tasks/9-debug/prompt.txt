@@ -1,0 +1,1 @@
+The test suite of this project fails (run: node --test). Find the root cause of every failure and fix it in the code, so that the code is correct in general (see README.md for the intended behaviour), not only for the values in the tests. Do not edit the files in test/ and do not special-case test values. A hidden regression test suite checks the fix.
