@@ -47,6 +47,7 @@ def cmd_run(a):
     print(f"results: results/{cfg['id']}/{ts}")
     for num, name, tdir in tasks:
         prompt = read_text(os.path.join(tdir, "prompt.txt")).strip()
+        thash = task_hash(tdir)  # taken before the runs; a fixture edited mid-run is detected below
         for n in range(1, a.runs + 1):  # strictly sequential
             if cfg.get("warmup_ollama_model"):
                 harnesses.warm_ollama(cfg["warmup_ollama_model"])
@@ -72,7 +73,10 @@ def cmd_run(a):
                 f.write(res["raw"])
             with open(os.path.join(out, "reply.txt"), "w", encoding="utf-8") as f:
                 f.write(res["reply"])
-            rec = dict(task=name, run=n, task_hash=task_hash(tdir), wall_s=round(res["wall_s"], 1),
+            if task_hash(tdir) != thash:
+                print(f"  {name} run {n}: ABORT task fixtures changed during the run", flush=True)
+                return 3
+            rec = dict(task=name, run=n, task_hash=thash, wall_s=round(res["wall_s"], 1),
                        exit_code=res["exit_code"], timed_out=res["timed_out"], auto=auto, meta=res["meta"])
             doc["runs"].append(rec)
             with open(os.path.join(batch, "runs.json"), "w", encoding="utf-8") as f:

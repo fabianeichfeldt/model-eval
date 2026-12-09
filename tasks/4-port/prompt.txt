@@ -1,10 +1,10 @@
-Port the two C# files Billing.cs and Statements.cs to TypeScript, as billing.ts and statements.ts, with exactly the same behaviour, including rounding, integer arithmetic, number parsing, date arithmetic, string formatting, sorting, grouping and error cases.
+Port the three C# files Billing.cs, Statements.cs and Rules.cs to TypeScript, as billing.ts, statements.ts and rules.ts, with exactly the same behaviour, including rounding, integer arithmetic, number parsing, date arithmetic, string formatting, sorting, grouping and error cases.
 
 Mapping rules:
-- Static methods become exported functions with camelCase names (BillingMath: period, periodIndex, prorateCents, unusedCreditCents, dailyRateCents, applyDiscount, taxCents, formatCents, dueDate, renderLine; Statements: parsePayments, reference, cardFee, weekly, byReference, largestRefund, pages).
+- Static methods become exported functions with camelCase names (BillingMath: period, periodIndex, prorateCents, unusedCreditCents, dailyRateCents, applyDiscount, taxCents, formatCents, dueDate, renderLine; Statements: parsePayments, reference, cardFee, weekly, byReference, largestRefund, pages; Rules: loyaltyDiscount, label, shortCode, parseQuantity, totalUnits, averageCents, compareCodes, sortCodes, share, duration, isPostcode).
 - InvoiceBuilder becomes an exported class with the same constructor defaults, a `count` property and chainable `addLine`, plus `build`.
 - Records become plain objects with camelCase property names (e.g. BillingPeriod has start, end, days).
 - DateOnly becomes a string "YYYY-MM-DD". long and int become number. decimal becomes number, and results must equal the exact decimal result (0.1 + 0.2 must give 0.3), so do money arithmetic exactly (e.g. in integer cents).
-- Lists and arrays become arrays. Where C# throws an exception, throw an Error.
+- C# null becomes null. TimeSpan becomes a number of milliseconds. Lists and arrays become arrays. Where C# throws an exception, throw an Error.
 
-The existing test files billing.test.ts and statements.test.ts must pass; a larger hidden test suite checks edge cases. Run the tests with: node --test billing.test.ts statements.test.ts (Node runs TypeScript directly, so use only erasable TypeScript syntax: no enums, no namespaces, no constructor parameter properties). Do not modify the test files.
+The existing test files billing.test.ts, statements.test.ts and rules.test.ts must pass; a larger hidden test suite checks edge cases. Run the tests with: node --test billing.test.ts statements.test.ts rules.test.ts (Node runs TypeScript directly, so use only erasable TypeScript syntax: no enums, no namespaces, no constructor parameter properties). Do not modify the test files.
