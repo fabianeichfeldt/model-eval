@@ -1,0 +1,6 @@
+- "In today's fast-paced world" cliche
+- "not just a document, it's a memory" negation contrast
+- "faster, smarter, and more resilient" triad
+- em dashes overused
+- delve
+- "And that changes everything." dramatic closer

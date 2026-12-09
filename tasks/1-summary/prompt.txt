@@ -1,0 +1,1 @@
+Read note.md in the current directory and write a summary of it as exactly 5 bullet points into summary.md. Each bullet is one line starting with '- '. Write nothing else into the file.

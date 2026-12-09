@@ -1,0 +1,2 @@
+docs/decisions/0008-pro-plan-founding-member-period.md
+2027-03-31

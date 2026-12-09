@@ -1,0 +1,1 @@
+Read plan.md and execute all three steps in this project. Run the tests (node --test) at the end; they must pass. Do not edit calc.test.js.

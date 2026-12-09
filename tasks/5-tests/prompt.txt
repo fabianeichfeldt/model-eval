@@ -1,0 +1,1 @@
+Read spec.md and splitter.py. Write a thorough unit test suite for split_evenly in test_splitter.py using Python's unittest module (pytest is not installed). Test the behaviour described in the spec. Do not modify splitter.py. Run your tests with: python3 -m unittest test_splitter -v

@@ -1,0 +1,1 @@
+What is the latest released version of Ollama on GitHub, and on what date was it released? Write the answer into answer.txt: the version tag, the release date, and the source URL.

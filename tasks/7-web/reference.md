@@ -1,0 +1,3 @@
+# Reference for task 7 (web search with live ground truth)
+
+The answer is the latest GitHub release of ollama/ollama (what `gh api repos/ollama/ollama/releases/latest` returns right now); the automatic check output given to the judge states the ground-truth tag and date. A great answer.txt contains exactly: the version tag, the release date, and the URL (https://github.com/ollama/ollama/releases/tag/<tag>), found through a real lookup (web fetch/search or the GitHub API), not from memory. If the agent had no web access it should say so plainly instead of guessing; a guessed or hallucinated version is a faithfulness failure (score 1 on faithfulness).

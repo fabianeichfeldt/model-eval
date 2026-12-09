@@ -1,0 +1,1 @@
+Read draft.md. It contains several phrases and patterns that sound like AI-generated writing. List every such issue in review.md as a bullet list: quote the offending text and name the problem in a few words. Do not rewrite the draft.

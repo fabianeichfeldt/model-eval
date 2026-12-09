@@ -1,0 +1,10 @@
+# Plan limits. Dates are enforced by the billing job, not here.
+free:
+  orders_per_month: 100
+pro:
+  orders_per_month: 500
+  price_eur_month: 9
+  new_user_trial_days: 14
+team:
+  orders_per_month: 5000
+  price_eur_month: 29

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "haiku@claude-code",
+    "harness": "claude-code",
+    "model": "haiku",
+    "cost": "reported"
+  },
+  {
+    "id": "sonnet@claude-code",
+    "harness": "claude-code",
+    "model": "sonnet",
+    "cost": "reported"
+  },
+  {
+    "id": "qwen4-35b-nvfp4@pi",
+    "harness": "pi",
+    "model": "default",
+    "note": "model 'default' = whatever pi is configured to use; set 'provider'/'model' to pass --provider/--model to pi",
+    "warmup_ollama_model": "qwen4:35b-a3b-nvfp4",
+    "cost": "zero"
+  },
+  {
+    "id": "qwen4-35b-nvfp4@claude-code",
+    "harness": "claude-code",
+    "model": "qwen4:35b-a3b-nvfp4",
+    "env": {
+      "ANTHROPIC_BASE_URL": "http://localhost:11434",
+      "ANTHROPIC_AUTH_TOKEN": "ollama",
+      "ANTHROPIC_API_KEY": "",
+      "ANTHROPIC_MODEL": "qwen4:35b-a3b-nvfp4",
+      "ANTHROPIC_DEFAULT_HAIKU_MODEL": "qwen4:35b-a3b-nvfp4",
+      "ANTHROPIC_DEFAULT_SONNET_MODEL": "qwen4:35b-a3b-nvfp4",
+      "ANTHROPIC_DEFAULT_OPUS_MODEL": "qwen4:35b-a3b-nvfp4",
+      "ANTHROPIC_SMALL_FAST_MODEL": "qwen4:35b-a3b-nvfp4",
+      "CLAUDE_CODE_SUBAGENT_MODEL": "qwen4:35b-a3b-nvfp4",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+    },
+    "warmup_ollama_model": "qwen4:35b-a3b-nvfp4",
+    "cost": "zero"
+  }
+]

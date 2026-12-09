@@ -1,0 +1,27 @@
+{
+ "judge_model": "opus",
+ "rubric": "opus/fc13f3e4",
+ "run_set": "20261209T171006Z",
+ "scores": [
+  {
+   "task": "6-plan",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "All three plan steps are implemented correctly in calc.js only, using Number.isFinite without string coercion, the test file is untouched, the tests pass (6/6) as reported, and the reply is accurate and concise.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0361578,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  }
+ ]
+}

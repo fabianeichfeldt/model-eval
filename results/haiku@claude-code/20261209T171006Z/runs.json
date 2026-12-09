@@ -1,0 +1,72 @@
+{
+ "model": {
+  "id": "haiku@claude-code",
+  "harness": "claude-code",
+  "model": "haiku",
+  "cost": "reported",
+  "env_keys": []
+ },
+ "started": "20261209T171006Z",
+ "harness_version": "2.1.340 (Claude Code)",
+ "runs": [
+  {
+   "task": "6-plan",
+   "run": 1,
+   "task_hash": "d238e0a4",
+   "wall_s": 8.1,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "\u2139 pass 6 \u2139 fail 0",
+    "protected_violations": []
+   },
+   "meta": {
+    "cost_usd": 0.0031027800000000003,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_input_tokens": 8618,
+     "cache_read_input_tokens": 77768,
+     "output_tokens": 1201,
+     "output_tokens_details": {
+      "thinking_tokens": 96
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 8618,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 218,
+       "cache_read_input_tokens": 17867,
+       "cache_creation_input_tokens": 353,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 353
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "num_turns": 7,
+    "ttft_ms": 1330,
+    "api_ms": 6810,
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "permission_denials": 0,
+    "is_error": false
+   }
+  }
+ ]
+}
