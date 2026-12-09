@@ -1,12 +1,14 @@
-- Go-live: 26 April 2027.
-- Approved total budget: EUR 1,340,000.
-- Payment provider: Quayside Payments (1.0% plus EUR 0.08 per transaction); certification slot in the first week of December.
+- Go-live: 26 April 2027; go/no-go meeting on Friday 2027-04-23.
+- Approved total budget: EUR 1,340,000; remaining EUR 472,000 (EUR 868,000 paid as of 2026-11-30; EUR 143,000 further commitments are not counted as spend).
+- Payment provider: Quayside Payments, fee 1.05% plus EUR 0.07 per transaction; integration contact is Noor Hadley; certification slot in the first week of December.
 - Hosting: Nordhaven Cloud, Frankfurt region.
 - Project owner: Tobias Reinholt, Head of Digital Services.
+- Public app name: Kestrel Bay Tickets.
 - Pilot: 4 routes (Harrowgate-Quill Island, Alder Sound-Pellham, Greywater Crossing, Tarn Narrows-Pellham).
+- Kiosks: 55 delivered in total (24 plus 31).
 - Fares: single-journey fares rise 4% at go-live; multi-ride cards and season passes stay unchanged.
 - Dropped from the release: group bookings (deferred to release 2).
-- Top open risk: ticket validation at piers with poor mobile coverage; the crew validation app needs a reliable offline mode.
+- Top open risk: R-15, ticket validation at piers with poor mobile coverage (score 20); the validation app needs a reliable offline mode.
 - Accessibility audit: round 1 done with 9 major findings, 6 fixed so far; retest by Clearview Access on 2027-02-02.
 - Data migration: phased, route by route, each followed by a 4-week parallel run with the old app read-only.
 - Next milestone: UAT start on 2027-01-11.

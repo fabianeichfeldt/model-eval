@@ -11,7 +11,10 @@ EXPECTED = json.loads(r'''[
       "prototyping"
     ],
     "status": "superseded",
-    "superseded_by": "2026-05-04-pod-via-local-printer"
+    "superseded_by": "2026-05-04-pod-via-local-printer",
+    "review_date": "2026-04-12",
+    "budget_eur": 1250,
+    "effective_until": "2026-05-04"
   },
   {
     "id": "20260119-autumn-campaign-timing",
@@ -20,7 +23,10 @@ EXPECTED = json.loads(r'''[
     "owner": "Tomasz Wren",
     "tags": [],
     "status": "accepted",
-    "superseded_by": null
+    "superseded_by": null,
+    "review_date": "2026-06-30",
+    "budget_eur": 2400,
+    "effective_until": null
   },
   {
     "id": "2026-02-02-leeds-warehouse",
@@ -32,7 +38,10 @@ EXPECTED = json.loads(r'''[
       "storage"
     ],
     "status": "superseded",
-    "superseded_by": "2026-06-15-rotterdam-fulfilment"
+    "superseded_by": "2026-06-15-rotterdam-fulfilment",
+    "review_date": "2026-05-05",
+    "budget_eur": 1250,
+    "effective_until": "2026-06-15"
   },
   {
     "id": "2026-02-16-newsletter-cadence",
@@ -41,7 +50,10 @@ EXPECTED = json.loads(r'''[
     "owner": "Tomasz Wren",
     "tags": [],
     "status": "accepted",
-    "superseded_by": null
+    "superseded_by": null,
+    "review_date": "2026-03-30",
+    "budget_eur": null,
+    "effective_until": null
   },
   {
     "id": "rulebook-two-column-layout",
@@ -53,7 +65,10 @@ EXPECTED = json.loads(r'''[
       "rules"
     ],
     "status": "superseded",
-    "superseded_by": "20260702-rulebook-single-column"
+    "superseded_by": "20260702-rulebook-single-column",
+    "review_date": null,
+    "budget_eur": null,
+    "effective_until": "2026-07-02"
   },
   {
     "id": "20260310-plastic-miniatures-line",
@@ -64,7 +79,38 @@ EXPECTED = json.loads(r'''[
       "miniatures"
     ],
     "status": "rejected",
-    "superseded_by": null
+    "superseded_by": null,
+    "review_date": "2026-12-31",
+    "budget_eur": 48000,
+    "effective_until": null
+  },
+  {
+    "id": "2026-03-23-courier-parcelcraft",
+    "date": "2026-03-23",
+    "title": "Ship with the Parcelcraft courier",
+    "owner": "Jonas Brandt",
+    "tags": [
+      "shipping"
+    ],
+    "status": "accepted",
+    "superseded_by": null,
+    "review_date": null,
+    "budget_eur": null,
+    "effective_until": null
+  },
+  {
+    "id": "2026-04-07-quarterly-ledger-review",
+    "date": "2026-04-01",
+    "title": "Review the ledger every quarter",
+    "owner": "Mina Okafor",
+    "tags": [
+      "finance"
+    ],
+    "status": "accepted",
+    "superseded_by": null,
+    "review_date": "2026-09-30",
+    "budget_eur": null,
+    "effective_until": null
   },
   {
     "id": "2026-04-06-free-shipping-threshold",
@@ -76,7 +122,10 @@ EXPECTED = json.loads(r'''[
       "shipping"
     ],
     "status": "reverted",
-    "superseded_by": "2026-08-03-remove-free-shipping"
+    "superseded_by": "2026-08-03-remove-free-shipping",
+    "review_date": "2026-08-06",
+    "budget_eur": null,
+    "effective_until": "2026-08-03"
   },
   {
     "id": "2026-04-20-cover-art-contract",
@@ -87,7 +136,10 @@ EXPECTED = json.loads(r'''[
       "art"
     ],
     "status": "accepted",
-    "superseded_by": null
+    "superseded_by": null,
+    "review_date": null,
+    "budget_eur": 1200,
+    "effective_until": null
   },
   {
     "id": "2026-05-04-pod-via-local-printer",
@@ -99,7 +151,10 @@ EXPECTED = json.loads(r'''[
       "prototyping"
     ],
     "status": "superseded",
-    "superseded_by": "2026-09-14-print-in-house"
+    "superseded_by": "2026-09-14-print-in-house",
+    "review_date": "2026-08-04",
+    "budget_eur": 400,
+    "effective_until": "2026-09-14"
   },
   {
     "id": "return-window-30-days",
@@ -108,7 +163,51 @@ EXPECTED = json.loads(r'''[
     "owner": "Priya Nandakumar",
     "tags": [],
     "status": "accepted",
-    "superseded_by": null
+    "superseded_by": null,
+    "review_date": "2026-06-10",
+    "budget_eur": null,
+    "effective_until": null
+  },
+  {
+    "id": "2026-05-18-price-list-eu",
+    "date": "2026-05-18",
+    "title": "Publish the EU retail price list",
+    "owner": "Priya Nandakumar",
+    "tags": [
+      "pricing"
+    ],
+    "status": "superseded",
+    "superseded_by": "2026-10-26-unified-price-sheet",
+    "review_date": null,
+    "budget_eur": null,
+    "effective_until": "2026-10-26"
+  },
+  {
+    "id": "20260531-price-list-uk",
+    "date": "2026-05-31",
+    "title": "Publish the UK retail price list",
+    "owner": "Priya Nandakumar",
+    "tags": [],
+    "status": "superseded",
+    "superseded_by": "2026-10-26-unified-price-sheet",
+    "review_date": "2026-06-30",
+    "budget_eur": 3100,
+    "effective_until": "2026-10-26"
+  },
+  {
+    "id": "20260506-sleeve-supplier-change",
+    "date": "2026-06-05",
+    "title": "Switch card sleeves to a new supplier",
+    "owner": "Priya Nandakumar",
+    "tags": [
+      "sleeves",
+      "supply"
+    ],
+    "status": "accepted",
+    "superseded_by": null,
+    "review_date": "2026-08-04",
+    "budget_eur": 650,
+    "effective_until": null
   },
   {
     "id": "2026-06-01-convention-booth-budget",
@@ -120,7 +219,10 @@ EXPECTED = json.loads(r'''[
       "events"
     ],
     "status": "accepted",
-    "superseded_by": null
+    "superseded_by": null,
+    "review_date": null,
+    "budget_eur": 3000,
+    "effective_until": null
   },
   {
     "id": "2026-06-15-rotterdam-fulfilment",
@@ -129,7 +231,10 @@ EXPECTED = json.loads(r'''[
     "owner": null,
     "tags": [],
     "status": "accepted",
-    "superseded_by": null
+    "superseded_by": null,
+    "review_date": "2026-12-31",
+    "budget_eur": 5000,
+    "effective_until": null
   },
   {
     "id": "20260702-rulebook-single-column",
@@ -141,7 +246,10 @@ EXPECTED = json.loads(r'''[
       "rules"
     ],
     "status": "accepted",
-    "superseded_by": null
+    "superseded_by": null,
+    "review_date": "2027-01-02",
+    "budget_eur": null,
+    "effective_until": null
   },
   {
     "id": "2026-07-20-playtest-feedback-form",
@@ -152,7 +260,25 @@ EXPECTED = json.loads(r'''[
       "playtesting"
     ],
     "status": "accepted",
-    "superseded_by": null
+    "superseded_by": null,
+    "review_date": null,
+    "budget_eur": null,
+    "effective_until": null
+  },
+  {
+    "id": "2026-07-31-courier-swiftbox",
+    "date": "2026-07-31",
+    "title": "Move parcels to the Swiftbox courier",
+    "owner": "Jonas Brandt",
+    "tags": [
+      "courier",
+      "shipping"
+    ],
+    "status": "reverted",
+    "superseded_by": "20261116-drop-swiftbox-courier",
+    "review_date": "2026-11-30",
+    "budget_eur": 300,
+    "effective_until": "2026-11-16"
   },
   {
     "id": "2026-08-03-remove-free-shipping",
@@ -161,7 +287,25 @@ EXPECTED = json.loads(r'''[
     "owner": "Jonas Brandt",
     "tags": [],
     "status": "accepted",
-    "superseded_by": null
+    "superseded_by": null,
+    "review_date": null,
+    "budget_eur": null,
+    "effective_until": null
+  },
+  {
+    "id": "2025-09-08-annual-playtest-weekend",
+    "date": "2026-09-08",
+    "title": "Hold an annual playtest weekend",
+    "owner": "Mina Okafor",
+    "tags": [
+      "events",
+      "playtesting"
+    ],
+    "status": "accepted",
+    "superseded_by": null,
+    "review_date": "2027-03-08",
+    "budget_eur": 1800,
+    "effective_until": null
   },
   {
     "id": "2026-09-14-print-in-house",
@@ -169,8 +313,11 @@ EXPECTED = json.loads(r'''[
     "title": "Print prototype samples in house",
     "owner": "Ingrid Vale",
     "tags": [],
-    "status": "accepted",
-    "superseded_by": null
+    "status": "superseded",
+    "superseded_by": "2026-11-02-print-with-coop-lab",
+    "review_date": "2027-03-14",
+    "budget_eur": 1200,
+    "effective_until": "2026-11-02"
   },
   {
     "id": "2026-10-05-subscription-box-pilot",
@@ -182,7 +329,10 @@ EXPECTED = json.loads(r'''[
       "subscriptions"
     ],
     "status": "proposed",
-    "superseded_by": null
+    "superseded_by": null,
+    "review_date": "2026-12-31",
+    "budget_eur": 1500,
+    "effective_until": null
   },
   {
     "id": "20261019-q4-sync-minutes",
@@ -191,10 +341,51 @@ EXPECTED = json.loads(r'''[
     "owner": null,
     "tags": [],
     "status": "accepted",
-    "superseded_by": null
+    "superseded_by": null,
+    "review_date": null,
+    "budget_eur": null,
+    "effective_until": null
+  },
+  {
+    "id": "2026-10-26-unified-price-sheet",
+    "date": "2026-10-26",
+    "title": "One price sheet for all markets",
+    "owner": "Priya Nandakumar",
+    "tags": [
+      "pricing"
+    ],
+    "status": "accepted",
+    "superseded_by": null,
+    "review_date": "2027-01-24",
+    "budget_eur": 800,
+    "effective_until": null
+  },
+  {
+    "id": "2026-11-02-print-with-coop-lab",
+    "date": "2026-11-02",
+    "title": "Print prototype samples at the community print lab",
+    "owner": "Ingrid Vale",
+    "tags": [],
+    "status": "accepted",
+    "superseded_by": null,
+    "review_date": "2027-02-02",
+    "budget_eur": 2000,
+    "effective_until": null
+  },
+  {
+    "id": "20261116-drop-swiftbox-courier",
+    "date": "2026-11-16",
+    "title": "Drop the Swiftbox courier",
+    "owner": "Jonas Brandt",
+    "tags": [],
+    "status": "accepted",
+    "superseded_by": null,
+    "review_date": null,
+    "budget_eur": null,
+    "effective_until": null
   }
 ]''')
-FIELDS = ["date", "title", "owner", "tags", "status", "superseded_by"]
+FIELDS = ["date", "title", "owner", "tags", "status", "superseded_by", "review_date", "budget_eur", "effective_until"]
 
 
 def norm(field, v):

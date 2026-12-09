@@ -16,3 +16,5 @@ status: accepted
 Decided on 27 April 2026
 
 The contract covers the cover and four character illustrations for Tidepool.
+Fee: twelve hundred euros, paid in two parts.
+The earlier EUR 900 quote did not include the character illustrations.

@@ -8,4 +8,6 @@ supersedes: print-on-demand-samples
 # Print prototype samples at the local printer
 
 The online service got slow and expensive. Samples now come from a printer in town,
-collected by bike.
+collected by bike. Budget is capped at EUR 400.
+
+Review in 3 months

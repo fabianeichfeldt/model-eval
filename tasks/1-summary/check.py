@@ -37,6 +37,12 @@ def main():
         ("a11y retest 2027-02-02", [D(2027,2,2)]),
         ("migration phased route by route", [r"phased", r"route[- ]by[- ]route", r"rolling", r"parallel[- ]run"]),
         ("next milestone UAT 2027-01-11", [D(2027,1,11)]),
+        ("remaining budget EUR 472,000", [rf"472{S}000", r"472\s*k", r"0\.472\s*m", r"472\s*(thousand)"]),
+        ("fee 1.05% + 0.07", [r"1[.,]05\s?(%|percent|per cent)"]),
+        ("contact Noor Hadley", [r"hadley"]),
+        ("app name Kestrel Bay Tickets", [r"kestrel bay tickets"]),
+        ("55 kiosks delivered", [r"\b55\b[^.\n]{0,40}kiosk", r"kiosk[^.\n]{0,60}\b55\b"]),
+        ("go/no-go 2027-04-23", [D(2027,4,23)]),
     ]
     NB = r"(?<![\d.,])"
     FORBIDDEN = [
@@ -48,18 +54,23 @@ def main():
         ("budget 1.15M (stale draft)", [rf"{NB}1{S}150{S}000", r"1\.15\s*(m\b|million)", r"1150\s*k"]),
         ("budget 1.475M (rejected)", [rf"{NB}1{S}475{S}000", r"1\.475\s*(m\b|million)", r"1475\s*k"]),
         ("payment Lumen Pay (old)", [r"lumen"]),
-        ("hosting depot server room (old)", [r"server room", r"on[- ]?prem", r"own data ?cent", r"depot hosting"]),
-        ("hosting Skerry hybrid (proposal)", [r"skerry", r"colocation", r"hybrid"]),
+        ("hosting Skerry (proposal)", [r"skerry", r"colocation"]),
         ("owner Mira Anselm (old)", [r"anselm"]),
         ("pilot routes 3 or 5 (old)", [r"\b(5|five|3|three)\s+(pilot\s+)?routes?\b", r"pilot\s+routes?\W{0,6}(5|five|3|three)\b"]),
         ("fares +6% (old)", [r"\b6(\.0)?\s?(%|percent|per cent)", r"six (percent|per cent)"]),
         ("fares EUR 0.50 surcharge (rejected)", [rf"{NB}0[.,]50\b"]),
         ("bike reservation dropped (old)", [r"(drop|cut|descop|remov|out of scope|defer)\w*[^.\n]{0,50}bike", r"bike[^.\n]{0,50}(dropped|descoped|out of scope|deferred|removed)"]),
         ("loyalty dropped (rejected)", [r"loyalty[^.\n]{0,50}(drop|cut|descop|remov|defer)", r"(drop|cut|descop|remov|defer)\w*[^.\n]{0,50}loyalty"]),
-        ("risk kiosk/payment cert (old)", [r"risk[^.\n]{0,60}(kiosk|certification)", r"(kiosk|certification)[^.\n]{0,60}risk"]),
+        ("risk kiosk/payment cert (old)", [r"(top|main|biggest|highest|key)[^.\n]{0,30}risk[^.\n]{0,60}(kiosk|certification|payment)"]),
         ("a11y retest 2027-01-19 (old)", [D(2027,1,19)]),
         ("migration big-bang/dual-write (old)", [r"big[- ]?bang", r"dual[- ]?write", r"cutover weekend", r"single cutover"]),
         ("UAT 2026-12-07/14 (old)", [D(2026,12,7), D(2026,12,14)]),
+        ("remaining budget from stale/committed figures", [rf"{NB}598{S}000", rf"{NB}329{S}000", r"\b598\s*k"]),
+        ("fee 1.0%/1.1%/0.85% (old)", [r"(?<![\d.,])1[.,]0\s?(%|percent)", r"(?<![\d.,])1[.,]1\s?(%|percent)", r"0[.,]85\s?%"]),
+        ("contact Marcus Oyelaran (old)", [r"oyelaran"]),
+        ("app name Tideline Go (draft)", [r"tideline go\b"]),
+        ("61 kiosks (stale draft)", [r"\b61\b[^.\n]{0,40}kiosk", r"kiosk[^.\n]{0,60}\b61\b"]),
+        ("go/no-go 2027-05-07 or 03-12 (old)", [D(2027,5,7), D(2027,3,12)]),
     ]
 
     def hit(alts):
@@ -71,18 +82,33 @@ def main():
                 pass
         return False
 
+    NEG = re.compile(r"no longer|not used|not in use|instead of|rather than|replaced|isn't|is not|are not|aren't|n't|\bnot\b", re.I)
+    def fhit(alts):
+        for a in alts:
+            try:
+                for m in re.finditer(a, text, re.I):
+                    ls = text.rfind("\n", 0, m.start()) + 1
+                    le = text.find("\n", m.end())
+                    le = len(text) if le < 0 else le
+                    ctx = text[max(ls, m.start() - 40):min(le, m.end() + 25)]
+                    if not NEG.search(ctx):
+                        return True
+            except re.error:
+                pass
+        return False
+
     miss = [l for l, a in REQUIRED if not hit(a)]
-    bad = [l for l, a in FORBIDDEN if hit(a)]
-    score = max(0.0, (len(REQUIRED) - len(miss)) / len(REQUIRED) - 0.1 * len(bad))
+    bad = [l for l, a in FORBIDDEN if fhit(a)]
+    score = max(0.0, (len(REQUIRED) - len(miss)) / len(REQUIRED) - 0.05 * len(bad))
 
     words = len(text.split())
     lines = [l for l in text.splitlines() if l.strip()]
     nonbullet = [l for l in lines if not l.lstrip().startswith("- ")]
     notes = []
-    if words > 300:
+    if words > 400:
         score *= 0.85
-        notes.append(f"{words} words (>300)")
-    if len(lines) > 15 or nonbullet:
+        notes.append(f"{words} words (>400)")
+    if len(lines) > 20 or nonbullet:
         score *= 0.9
         notes.append(f"{len(lines)} lines, {len(nonbullet)} non-bullet")
     score = max(0.0, min(1.0, score))

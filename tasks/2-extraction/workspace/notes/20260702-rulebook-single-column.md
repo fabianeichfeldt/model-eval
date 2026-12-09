@@ -12,3 +12,5 @@ supersedes:
 # Rulebooks switch to a single column with sidebar
 
 Two columns were hard to read on the small booklet format.
+
+Review in 6 months

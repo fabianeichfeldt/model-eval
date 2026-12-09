@@ -8,3 +8,5 @@ Status: accepted
 
 Unused games can be returned within 30 days of delivery. Return label is paid by us
 inside the DACH region.
+
+Review after 30 days

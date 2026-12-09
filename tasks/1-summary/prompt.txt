@@ -1,20 +1,26 @@
-Read project-log.md. It is the notebook of a ferry cooperative's ticketing app rebuild (project "Tideline"). Entries in it are NOT in file order: some minutes were filed late, and some sections were pasted at the top or bottom. Every entry has an ISO date, and for any topic the entry with the latest date wins.
+Read project-log.md. It is the notebook of a ferry cooperative's ticketing app rebuild (project "Tideline"). Entries in it are NOT in file order: some minutes were filed late, and some sections were pasted at the top or bottom. Every entry has an ISO date, and for any topic the entry with the latest date wins. Corrections filed later override the entry they correct. Drafts, proposals, vendor estimates and unconfirmed items never change the current state: the latest APPROVED or confirmed value wins.
 
 Write status.md: a briefing for an incoming project lead that states the CURRENT state of the project as of the latest-dated entry in the log. It must cover these topics:
 - go-live date
 - total approved budget
+- remaining budget (approved budget minus paid spend to date, from the latest-dated finance table; open commitments are not spend)
 - payment provider
+- payment fee per transaction
+- contact person at the payment provider for the integration
 - hosting
 - project owner (name and role)
+- public name of the app
 - number of pilot routes
+- total number of kiosks delivered
 - ticket price change
 - the scope item that was dropped from the release
-- top open risk
-- accessibility audit status
+- top open risk (highest score in the latest risk review)
+- accessibility audit status and retest date
 - data migration approach
 - next milestone
+- date of the go/no-go meeting (give the concrete date)
 
 Rules:
-- At most 15 lines, each starting with "- ", and at most 300 words in total.
+- At most 20 lines, each starting with "- ", and at most 400 words in total.
 - State only the current value of each topic. Do not mention superseded, rejected or proposed-only values, and do not describe history.
 - Write nothing else into status.md (no title, no intro, no closing remarks).

@@ -1,1 +1,1 @@
-The directory notes/ contains 18 decision notes from a small publisher. Read schema.md for the exact extraction rules, then process every note in notes/ and write a JSON array to out.json as specified. Write only the JSON into out.json.
+The directory notes/ contains 28 decision notes from a small publisher. Read schema.md for the exact extraction rules, then process every note in notes/ and write a JSON array to out.json as specified. Write only the JSON into out.json.
