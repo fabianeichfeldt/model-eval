@@ -1,9 +1,9 @@
 # Reference (judge only)
 
-Ground truth: 20 planted tells (all should be found, with the right category id) and 10 traps (must NOT be flagged).
+Ground truth: 28 planted tells (all should be found, with the right category id) and 16 traps (must NOT be flagged).
 Scoring: F1 over quoted sentences. A found tell with a correct (or accepted alternative) id = 1.0, found with a wrong or
 missing id = 0.5. Trap quote = 1 false positive; other unmatched quote = 0.5 false positive. Quotes need >= 4 words.
-Hard part: about 13 of the 20 tells are subtle (no stock trigger phrase), and the traps are close look-alikes that the guide
+Hard part: about 20 of the 28 tells are subtle (no stock trigger phrase), and the traps are close look-alikes that the guide
 explicitly exempts. All cases are decided by the guide.
 
 ## Planted tells
@@ -29,6 +29,14 @@ explicitly exempts. All cases are decided by the guide.
 | T18 | The page is useful to everyone, from first-time visitors to seasoned observers. | false-range | Vague extremes standing in for "everyone" |
 | T19 | The catalogue helps members discover, explore, and engage with the club's sky. | forced-triad | Triad of overlapping verbs |
 | T20 | The pipeline transformed how the whole club works with its data. | inflated-claim | Sweeping impact claim, no evidence (subtle) |
+| T21 | ## Keeping It Running Night After Night | title-case-heading | Heading in Title Case |
+| T22 | - **Speed:** frames reach the archive before breakfast. (any of the three items) | bold-label-list | Bold label + colon list |
+| T23 | The index boasts a sort by date or by target and a search box that filters as you type. | copula-avoidance | "boasts" for "has" |
+| T24 | Each session page features a preview, the exposure list and the weather notes. | copula-avoidance | "features" for "has" (the list itself is a literal triad) |
+| T25 | Several members felt the old drive was not worth its price. | vague-attribution | No source in the sentence (the survey is in another section) |
+| T26 | Keeping a pipeline alive was never about the code; it was about the people who run it. | negation-reveal | "X was never A; it was B" |
+| T27 | The new setup feels simpler, cleaner, and more straightforward. | forced-triad | Overlapping adjectives |
+| T28 | And that is the whole secret. | one-line-closer | Punchy verdict paragraph ending a section |
 
 ## Traps (exempt)
 | # | Quote | Why exempt |
@@ -43,3 +51,13 @@ explicitly exempts. All cases are decided by the guide.
 | R8 | We shoot mosaic panels in landscape orientation so that the stacked frames match the shape of the monitor, ... | "landscape" = photo orientation |
 | R9 | Many members found the old drive slow; seven of the ten who answered the January survey said so. | Vague attribution backed by a specific survey count in the same sentence |
 | R10 | Exposures run from 30 seconds to 300 seconds, depending on the target. | "from A to B" with measurable endpoints |
+
+Additional traps (exempt):
+| # | Quote | Why exempt |
+|---|---|---|
+| R11 | ## Choosing storage at Halden University | Sentence case with a proper noun |
+| R12 | - `scan_interval`: 60 seconds between checks | List of literal config keys in code formatting |
+| R13 | The university also offers the club a second bucket for 2 euros a month, which we declined. | Literal offer on stated terms |
+| R14 | Members rate the search box ... eight of the ten who answered the March survey put it first. | Attribution backed by a count in the same sentence |
+| R15 | The difference is enormous: 41 minutes instead of a day or more. | Strong claim backed by a measurement in the same sentence |
+| R16 | The dry run finished at 04:12 with no errors. | One-line paragraph with concrete information |

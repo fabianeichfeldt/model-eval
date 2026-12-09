@@ -1,7 +1,7 @@
 # Style guide: tells of machine-sounding prose
 
 A "tell" is a construction that makes a text sound generated or padded. Review a draft
-against the twelve categories below. Each category has an id, a description, and
+against the fifteen categories below. Each category has an id, a description, and
 exceptions: constructions that look similar but are NOT a tell and must not be flagged.
 
 Flag a sentence only when it clearly matches a category and no exception applies.
@@ -100,6 +100,25 @@ A "from A to B" phrase whose endpoints are vague extremes that stand in for "eve
 NOT a tell:
 - A range with measurable endpoints: numbers, units, dates ("from 30 seconds to 300
   seconds").
+
+## 13. `title-case-heading`
+A heading in Title Case, with every major word capitalised ("## What We Learned Along The Way").
+NOT a tell:
+- A heading in sentence case that contains proper nouns or names ("## Moving to Halden Cloud").
+
+## 14. `bold-label-list`
+A bullet list whose items each start with a bold label and a colon ("- **Speed:** ...",
+"- **Safety:** ..."). Quote any one item; report the list once.
+NOT a tell:
+- A list of literal configuration keys, field names or file names in code formatting
+  ("- `scan_interval`: 60 seconds").
+
+## 15. `copula-avoidance`
+Fancy verbs used where "is" or "has" would do when describing a thing: "boasts", "features",
+"offers", "represents", "stands as" ("The page boasts a search box", "Each page features a map").
+NOT a tell:
+- The verb in its literal sense, for example an organisation that offers something on stated
+  terms or for a price ("The library offers members a locker for 5 euros a month").
 
 ## Reporting format
 One bullet per issue in review.md:

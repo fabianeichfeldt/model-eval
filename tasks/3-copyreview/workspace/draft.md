@@ -10,7 +10,7 @@ For the first years the workflow was manual. An observer copied the night's fram
 
 The club kept records long before the spreadsheet existed. From 2019-2021 the club logged 212 sessions, and the 2020 total — 97 nights — was the highest. Most of those entries lived in a paper notebook that Ines kept dry through three winters. The spreadsheet only began in 2022, so anything older had to be typed in by hand later, and a few pages are still waiting for someone to do it.
 
-The cost of the old setup showed up in the budget. Storage fees had become the second largest line after the shed rent. Treasurer Marta Veldkamp summed up the March meeting this way: "It's not a hobby budget, it's a rent budget." Nobody argued, and the treasurer was given a mandate to cut the storage bill before the summer.
+The cost of the old setup showed up in the budget. Storage fees had become the second largest line after the shed rent. Several members felt the old drive was not worth its price. Treasurer Marta Veldkamp summed up the March meeting this way: "It's not a hobby budget, it's a rent budget." Nobody argued, and the treasurer was given a mandate to cut the storage bill before the summer.
 
 Forget the telescope: the spreadsheet was the real bottleneck. Observers skipped the entry on tired nights, and a missing row meant nobody could find the frames later. We lost most of one October to a single forgotten entry, because the only person who remembered the target name had gone on holiday.
 
@@ -24,7 +24,13 @@ Here's the thing: nobody wants to read a spreadsheet at two in the morning. That
 
 We settled on a plan with four parts. A watcher on the shed laptop copies new frames to a staging folder. A nightly job uploads the staging folder to object storage. A script stacks the frames and renames them from their FITS headers. A small generator builds a catalogue page that lists every session with a preview image.
 
-## Choosing storage
+We agreed on three goals for the plan:
+
+- **Speed:** frames reach the archive before breakfast.
+- **Safety:** nothing is deleted before the upload is confirmed.
+- **Clarity:** every file name says what it is.
+
+## Choosing storage at Halden University
 
 For storage we chose to leverage the object storage that the university physics department offers to local clubs. It costs us nothing as long as we stay under a quota, and the department gave us a bucket after a single email. That removed the largest line from the budget before we had written any code.
 
@@ -33,6 +39,11 @@ We compared it with two paid plans. Both were cheaper than the old shared drive,
 ## Building the upload job
 
 The watcher is a short Python script that checks the capture folder every minute and moves finished files into staging. A file counts as finished when its size has not changed for sixty seconds, which avoids copying a frame while the camera is still writing it. We tried a file-system event library first, but it missed events on the shed laptop's network share, so we went back to polling.
+
+The watcher reads two settings from a small config file:
+
+- `scan_interval`: 60 seconds between checks
+- `staging_dir`: the staging folder on the external drive
 
 Each night the job writes the raw frames, the dark frames, and the flat frames to the archive. Calibration frames are kept apart from light frames by a prefix in the file name, so the stacking script can find the right darks for each session. The upload resumes where it stopped if the connection drops. That mattered more than we expected: nine of the first thirty nights had at least one dropped connection, because the shed gets its internet from a phone hotspot on a windowsill.
 
@@ -60,9 +71,9 @@ And that changed everything.
 
 ## The catalogue page
 
-The generator reads the header of every stacked file and writes one static page per session, plus an index. Each session page shows the target, the filter, the total exposure and a preview image. We shoot mosaic panels in landscape orientation so that the stacked frames match the shape of the monitor, and the preview keeps that shape instead of cropping it to a square.
+The generator reads the header of every stacked file and writes one static page per session, plus an index. Each session page shows the target, the filter, the total exposure and a preview image. We shoot mosaic panels in landscape orientation so that the stacked frames match the shape of the monitor, and the preview keeps that shape instead of cropping it to a square. Each session page features a preview, the exposure list and the weather notes.
 
-The catalogue page serves as the club's single front door to its data. The index can be sorted by date or by target, and a search box filters it as you type. The page is a single static file with a small script, so it can live on the same bucket as the images and needs no server.
+The catalogue page serves as the club's single front door to its data. The index boasts a sort by date or by target and a search box that filters as you type. The page is a single static file with a small script, so it can live on the same bucket as the images and needs no server.
 
 The catalogue helps members discover, explore, and engage with the club's sky. The page is useful to everyone, from first-time visitors to seasoned observers. We did not design for either group in particular. A visitor at an open evening can type a target name and see our own picture of it, and Ines can sort by filter to check which nights are missing a luminance stack.
 
@@ -84,23 +95,25 @@ The broken files found two real problems before January. The stacking script cra
 
 We also ran one dry night with the real hardware on a cloudy evening. Ines pointed the telescope at a bright street lamp, took ten short frames and let the whole chain run. The frames reached the catalogue in the right folder, and the preview image was a grey smear, which was the correct result for a street lamp. That night gave us the first end-to-end timing, and it showed that the preview step was slower than the upload itself. We moved the preview generation to run after the upload, so a slow preview cannot hold up the transfer.
 
+The dry run finished at 04:12 with no errors.
+
 ## Cost breakdown
 
 Let's dive into the numbers. The old shared drive plan cost the club 14 euros a month, which sounds small until it is compared with the shed rent, which the club splits among fourteen members. The new setup costs nothing for storage. The only recurring cost is the phone plan for the hotspot, which was already being paid.
 
-Many members found the old drive slow; seven of the ten who answered the January survey said so. The drive's web interface caused most of the slowness: it loaded every preview in a folder before it showed a file list, and a folder with six hundred frames took more than a minute to open.
+The university also offers the club a second bucket for 2 euros a month, which we declined. Many members found the old drive slow; seven of the ten who answered the January survey said so. The drive's web interface caused most of the slowness: it loaded every preview in a folder before it showed a file list, and a folder with six hundred frames took more than a minute to open.
 
 ## Measuring the result
 
 So what do you do when forty gigabytes of raw frames arrive every clear night? We measured. For sixty nights after the switch we recorded the upload duration and the storage used, and we counted the sessions without a catalogue entry.
 
-The median upload took 41 minutes. The old manual route took a day or more, because it waited on someone to drive home and find a free evening. Storage use fell by 38 percent. About a third of the old drive had been duplicate copies of the same frames, uploaded twice by observers who were unsure whether the first upload had worked. Sessions without a catalogue entry dropped from eleven in the last year of the spreadsheet to zero.
+The median upload took 41 minutes. The old manual route took a day or more, because it waited on someone to drive home and find a free evening. The difference is enormous: 41 minutes instead of a day or more. Storage use fell by 38 percent. About a third of the old drive had been duplicate copies of the same frames, uploaded twice by observers who were unsure whether the first upload had worked. Sessions without a catalogue entry dropped from eleven in the last year of the spreadsheet to zero.
 
-Finding a target went from a twenty-minute scroll through folders to a single search box. In a short survey, nine of ten members said they now look up older data at least once a month, and two members started reprocessing sessions from the autumn.
+Finding a target went from a twenty-minute scroll through folders to a single search box. Members rate the search box as the most useful part of the new setup: eight of the ten who answered the March survey put it first. In a short survey, nine of ten members said they now look up older data at least once a month, and two members started reprocessing sessions from the autumn.
 
 We also wanted to know whether longer exposures drifted more, since that decides how long a guided sub-exposure should be. We fit a linear drift model with robust standard errors, because a few cloudy nights produced extreme outliers. The slope was 0.4 arcseconds per additional minute of exposure, with a 95 percent interval of 0.2 to 0.6. That is small enough that we left the default exposure at 300 seconds.
 
-The result is a robust workflow that volunteers actually enjoy using. The shed laptop has needed one restart since January, and the only support request was from a member who could not find the catalogue link.
+The result is a robust workflow that volunteers actually enjoy using. The new setup feels simpler, cleaner, and more straightforward. The shed laptop has needed one restart since January, and the only support request was from a member who could not find the catalogue link.
 
 ## Backfilling the old sessions
 
@@ -108,15 +121,17 @@ We underestimated the work of backfilling. The spreadsheet rows from 2022 onward
 
 The remaining sessions fall into two groups. Some have frames but no spreadsheet row, so the target has to be recovered from the plate scale and the pointing in the headers. Others have a row but no frames, usually because the USB stick never made it to the drive. We mark the second group as missing and leave it there.
 
-## Keeping it running
+## Keeping It Running Night After Night
 
-A pipeline that only one person understands is a risk for a volunteer club, so we wrote a one-page runbook and pinned it in the club chat. It describes where the logs are and how to restart the watcher. Ines followed the runbook during a trial run and found two steps that assumed knowledge only Tomasz had, so we rewrote them.
+Keeping a pipeline alive was never about the code; it was about the people who run it. A pipeline that only one person understands is a risk for a volunteer club, so we wrote a one-page runbook and pinned it in the club chat. It describes where the logs are and how to restart the watcher. Ines followed the runbook during a trial run and found two steps that assumed knowledge only Tomasz had, so we rewrote them.
 
 The university department rotates the bucket access keys once a year. We put the renewal date in the club calendar and stored the new key with the treasurer, who already holds the club's other shared logins. If the key expires, uploads fail and the watcher keeps the files in staging, so nothing is lost; the cost is a delay of a day or two.
 
 Disk space on the shed laptop was the one thing we under-sized. Staging files are deleted only after the upload is confirmed, and after a week of poor connections the laptop had 180 GB of waiting frames and almost no free space. We added a rule that pauses the capture software's auto-start when free space falls below 50 GB, and we replaced the laptop's small internal drive with a 1 TB one over the following month.
 
 Each season ends with a short review of the logs. We look at how many uploads were retried and whether any session is missing a catalogue entry. That takes about twenty minutes at a meeting and has found one broken cable so far.
+
+And that is the whole secret.
 
 ## What we would change
 

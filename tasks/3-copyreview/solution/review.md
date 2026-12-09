@@ -3,8 +3,8 @@
 - "In today's fast-paced world of amateur astronomy, data is everything." - staged-opener
 - "Forget the telescope: the spreadsheet was the real bottleneck." - negation-reveal
 - "Volunteers wanted a process that was simple, reliable, and quick to learn." - forced-triad
-- "we chose to leverage the object storage that the university physics department offers" - stock-word
-- "It's worth noting that the scheduler runs at 02:00 local time" - signposting-filler
+- "For storage we chose to leverage the object storage that the university physics department offers to local clubs." - stock-word
+- "It's worth noting that the scheduler runs at 02:00 local time, after the last observer has left." - signposting-filler
 - "The stacking script — written by Tomasz over a weekend — now renames every file — a job nobody wanted — before upload." - em-dash-pileup
 - "The new naming scheme is a game-changer for how clubs organize observations." - inflated-claim
 - "And that changed everything." - one-line-closer
@@ -20,3 +20,11 @@
 - "The page is useful to everyone, from first-time visitors to seasoned observers." - false-range
 - "The catalogue helps members discover, explore, and engage with the club's sky." - forced-triad
 - "The pipeline transformed how the whole club works with its data." - inflated-claim
+- "Keeping It Running Night After Night" - title-case-heading
+- "Speed: frames reach the archive before breakfast." - bold-label-list
+- "The index boasts a sort by date or by target and a search box that filters as you type." - copula-avoidance
+- "Each session page features a preview, the exposure list and the weather notes." - copula-avoidance
+- "Several members felt the old drive was not worth its price." - vague-attribution
+- "Keeping a pipeline alive was never about the code; it was about the people who run it." - negation-reveal
+- "The new setup feels simpler, cleaner, and more straightforward." - forced-triad
+- "And that is the whole secret." - one-line-closer
