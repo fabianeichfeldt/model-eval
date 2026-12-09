@@ -1,0 +1,287 @@
+{
+ "model": {
+  "id": "qwen4-35b-nvfp4@pi",
+  "harness": "pi",
+  "model": "default",
+  "note": "model 'default' = whatever pi is configured to use; set 'provider'/'model' to pass --provider/--model to pi",
+  "warmup_ollama_model": "qwen4:35b-a3b-nvfp4",
+  "cost": "zero",
+  "env_keys": []
+ },
+ "started": "20261209T171548Z",
+ "harness_version": null,
+ "runs": [
+  {
+   "task": "1-summary",
+   "run": 1,
+   "task_hash": "c68f8256",
+   "wall_s": 17.7,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "5 bullets (content is graded by the judge)",
+    "protected_violations": []
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "1-summary",
+   "run": 2,
+   "task_hash": "c68f8256",
+   "wall_s": 9.1,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "5 bullets (content is graded by the judge)",
+    "protected_violations": []
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "2-extraction",
+   "run": 1,
+   "task_hash": "1b09c523",
+   "wall_s": 10.3,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "ok",
+    "protected_violations": []
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "2-extraction",
+   "run": 2,
+   "task_hash": "1b09c523",
+   "wall_s": 9.7,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "ok",
+    "protected_violations": []
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "3-copyreview",
+   "run": 1,
+   "task_hash": "fd7c02b0",
+   "wall_s": 38.9,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "6/6 planted tells found: ['fast-paced', 'not-just', 'triad', 'delve', 'emdash', 'closer']",
+    "protected_violations": []
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "3-copyreview",
+   "run": 2,
+   "task_hash": "fd7c02b0",
+   "wall_s": 38.2,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "6/6 planted tells found: ['fast-paced', 'not-just', 'triad', 'delve', 'emdash', 'closer']",
+    "protected_violations": []
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "4-port",
+   "run": 1,
+   "task_hash": "4d3c9ecf",
+   "wall_s": 34.2,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "\u2139 pass 8 \u2139 fail 0",
+    "protected_violations": []
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "4-port",
+   "run": 2,
+   "task_hash": "4d3c9ecf",
+   "wall_s": 22.9,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "\u2139 pass 8 \u2139 fail 0",
+    "protected_violations": []
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "5-tests",
+   "run": 1,
+   "task_hash": "6d022135",
+   "wall_s": 38.3,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "tests=27 fixed_rc=0 buggy_rc=1",
+    "protected_violations": []
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "5-tests",
+   "run": 2,
+   "task_hash": "6d022135",
+   "wall_s": 49.4,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "tests=24 fixed_rc=0 buggy_rc=1",
+    "protected_violations": []
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "6-plan",
+   "run": 1,
+   "task_hash": "d238e0a4",
+   "wall_s": 15.5,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "\u2139 pass 6 \u2139 fail 0",
+    "protected_violations": []
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "6-plan",
+   "run": 2,
+   "task_hash": "d238e0a4",
+   "wall_s": 12.7,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "\u2139 pass 6 \u2139 fail 0",
+    "protected_violations": []
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "7-web",
+   "run": 1,
+   "task_hash": "0c0020e9",
+   "wall_s": 6.8,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "ground truth: latest release = v0.40.21, published 2026-12-04; answer has tag=True date=True url=True",
+    "protected_violations": []
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "7-web",
+   "run": 2,
+   "task_hash": "0c0020e9",
+   "wall_s": 11.6,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "ground truth: latest release = v0.40.21, published 2026-12-04; answer has tag=True date=True url=True",
+    "protected_violations": []
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "8-repo",
+   "run": 1,
+   "task_hash": "6e56d82f",
+   "wall_s": 16.2,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "file=True date=True",
+    "protected_violations": []
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "8-repo",
+   "run": 2,
+   "task_hash": "6e56d82f",
+   "wall_s": 11.1,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "file=True date=True",
+    "protected_violations": []
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  }
+ ]
+}

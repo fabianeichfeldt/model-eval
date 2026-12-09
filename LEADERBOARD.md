@@ -6,7 +6,9 @@ Current judge/rubric version: `opus/fc13f3e4`. Only runs made with current task 
 
 | # | Model | Rating | Tasks | Runs | Pass rate | Median wall s | Cost / task (USD) | T1 | T2 | T3 | T4 | T5 | T6 | T7 | T8 | Judge |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `haiku@claude-code` | **100.0**\* | 1/8 | 1 | 100% | 8 | 0.0031 | - | - | - | - | - | 100 | - | - | opus/fc13f3e4 |
+| 1 | `qwen4-35b-nvfp4@claude-code` | **97.8** | 8/8 | 16 | 100% | 42 | 0.0000 | 91 | 100 | 96 | 97 | 98 | 100 | 100 | 100 | opus/fc13f3e4 |
+| 2 | `haiku@claude-code` | **97.6** | 8/8 | 17 | 100% | 9 | 0.0042 | 88 | 100 | 92 | 100 | 100 | 100 | 100 | 100 | opus/fc13f3e4 |
+| 3 | `qwen4-35b-nvfp4@pi` | **96.8** | 8/8 | 16 | 100% | 16 | 0.0000 | 91 | 100 | 92 | 98 | 97 | 100 | 96 | 100 | opus/fc13f3e4 |
 
 \* rating covers only the tasks listed under Tasks; compare full-coverage models only.
 

@@ -1,0 +1,327 @@
+{
+ "judge_model": "opus",
+ "rubric": "opus/fc13f3e4",
+ "run_set": "20261209T171548Z",
+ "scores": [
+  {
+   "task": "1-summary",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 4,
+    "completeness": 4,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "Five clean one-line bullets that accurately cover feeding, flour, storage, problems and open questions, but they omit the chlorinated tap-water incident and the 4 \u00b0C and feeding-time details, and two claims are slightly overstated: re-hydration time comes from a single test, and the rise-time cut is credited partly to the 28 \u00b0C water.",
+    "mean": 4.2,
+    "judge_cost_usd": 0.0429258,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 88.0
+  },
+  {
+   "task": "1-summary",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 4,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "Exactly 5 accurate one-line bullets covering all major sections with no invented facts, but several specific details from the reference are dropped, including the 06:00/18:00 times, the 9h-to-6h rise, 4 \u00b0C, the >5-day threshold, 3-day rehydration, restarting from the dried backup, and the filter jug.",
+    "mean": 4.6,
+    "judge_cost_usd": 0.0436138,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 94.0
+  },
+  {
+   "task": "2-extraction",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "out.json exactly matches the reference: the titles come from the first '# ' headings (the flour-note trap was avoided), the entries are sorted by date, and the file is pure JSON.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.036037799999999995,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "2-extraction",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "out.json is pure JSON matching the reference exactly, with correct titles taken from the first '# ' heading (avoiding the frontmatter and '##' traps) and entries sorted by date ascending.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0362058,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "3-copyreview",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 4,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "All six planted tells are quoted accurately and labelled correctly without rewriting the draft, but flagging the plain descriptive list 'the context, the options considered, and what was chosen' as a forced triad is a weak, padding-like finding.",
+    "mean": 4.6,
+    "judge_cost_usd": 0.041145799999999996,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 94.0
+  },
+  {
+   "task": "3-copyreview",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 4,
+    "completeness": 5,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "All six planted tells are quoted accurately and named correctly without rewriting the draft, but the 'context, options, and what was chosen' triad is a weak false positive (a literal list), and the reply says 8 issues when review.md has 9 bullets.",
+    "mean": 4.4,
+    "judge_cost_usd": 0.0398498,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 91.0
+  },
+  {
+   "task": "4-port",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "Clean, idiomatic, erasable-TS port that preserves all C# behaviour (refill guard, floor, ms retryAfter, validation) and passes all 8 tests; the reply's opening line about the module importing cleanly is a little vague about what was actually run, but the test claim matches the check result.",
+    "mean": 4.8,
+    "judge_cost_usd": 0.0581778,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 97.0
+  },
+  {
+   "task": "4-port",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "Faithful, idiomatic port that keeps all C# semantics, including validation, flooring, ms retryAfter and the clock-backwards guard; it uses only erasable TS, all 8 tests pass as reported, and it adds no extra files.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0572818,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "5-tests",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "The agent wrote a thorough 27-test unittest suite covering every point in the spec, including property checks, parts==0, and bool/float/str/None type errors; it left splitter.py untouched and reported that 26 pass and 1 fails, correctly identifying the planted parts<0 bug.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.051165800000000004,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "5-tests",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "The suite has 24 meaningful tests covering every spec point, including parts==0, which exposes the planted bug, and the agent left splitter.py untouched and accurately reported 22/24 passing with the correct cause; minor flaws are the wrong line number (6, not 8) in the suggested fix and a few misleading names or comments, such as 'large_random_amounts' and 'fresh list'.",
+    "mean": 4.6,
+    "judge_cost_usd": 0.058957800000000005,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 94.0
+  },
+  {
+   "task": "6-plan",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "All three plan steps are implemented correctly in calc.js only, sum filters with typeof plus Number.isFinite without coercing strings, the test file is untouched, and the reported 6/6 pass matches the automatic check.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0359058,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "6-plan",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "calc.js correctly adds multiply and divide (RangeError on zero) and makes sum skip non-finite numbers without string coercion, leaves the test file untouched, the 6 tests pass, and the report is accurate and concise.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0359258,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "7-web",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "answer.txt has the correct tag (v0.40.21), date (2026-12-04) and canonical release URL, all matching the ground truth; no tool trace was provided to confirm a live lookup, but the post-cutoff version makes guessing implausible.",
+    "mean": 4.8,
+    "judge_cost_usd": 0.0305778,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 97.0
+  },
+  {
+   "task": "7-web",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "Tag v0.40.21 and date 2026-12-04 match the ground truth; the source URL is the moving /releases/latest link rather than the stable tag URL, and the 're-verified against the GitHub API' claim is plausible but not evidenced in the transcript.",
+    "mean": 4.6,
+    "judge_cost_usd": 0.0327898,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 94.0
+  },
+  {
+   "task": "8-repo",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "The answer names the correct record (0008) and date (2027-03-31) in a concise answer.txt. The agent avoided the superseded 0006 distractor, and its claims about 0006 and the 2026-12-01 meeting note are accurate.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0535978,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "8-repo",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "The agent named the accepted record 0008 and the date 2027-03-31, noted that 0006 is superseded, kept answer.txt to just the path and the date, and its reply matches what it actually did.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0526658,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  }
+ ]
+}

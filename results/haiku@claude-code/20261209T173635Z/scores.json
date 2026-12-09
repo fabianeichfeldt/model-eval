@@ -1,0 +1,327 @@
+{
+ "judge_model": "opus",
+ "rubric": "opus/fc13f3e4",
+ "run_set": "20261209T173635Z",
+ "scores": [
+  {
+   "task": "1-summary",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 4,
+    "completeness": 4,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "Five accurate one-line bullets with nothing else in the file, but they omit the open questions, the 9h-to-6h rise improvement and the dried-backup restart, and they generalise the single three-day rehydration test into a typical duration.",
+    "mean": 4.2,
+    "judge_cost_usd": 0.0452818,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 88.0
+  },
+  {
+   "task": "1-summary",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 4,
+    "completeness": 3,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "Five accurate one-line bullets with no invented facts, but the summary omits the note's open questions (separate rye starter, 28 \u00b0C water in summer) and the 9h-to-6h rise-time improvement.",
+    "mean": 4.2,
+    "judge_cost_usd": 0.0427258,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 88.0
+  },
+  {
+   "task": "2-extraction",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "out.json exactly matches the reference: pure JSON, correct first '# ' headings (avoided the frontmatter title trap), sorted by date, and the reply accurately describes what was done.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0365818,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "2-extraction",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "out.json exactly matches the reference: pure JSON, correct dates and exact first '# ' titles in ascending order, and the agent correctly avoided the frontmatter title trap and reported it accurately.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0366178,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "3-copyreview",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 4,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "All six planted tells are quoted accurately with correct problem names and line numbers, and the draft was left unchanged, but several extra items are weak padding (e.g. 'Writing decisions down also forces clarity', 'Pick the one that still confuses you') that dilute the review.",
+    "mean": 4.6,
+    "judge_cost_usd": 0.0454218,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 94.0
+  },
+  {
+   "task": "3-copyreview",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 4,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 3,
+    "reason": "All six planted tells are quoted accurately and named correctly, with no rewriting, but roughly half of the 15 bullets are padding: several flag ordinary human prose (e.g. 'Writing decisions down also forces clarity', the concrete 'no template and no tooling' line, 'Within a month...') as AI tells, which dilutes the signal.",
+    "mean": 4.4,
+    "judge_cost_usd": 0.0388178,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 91.0
+  },
+  {
+   "task": "4-port",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "A faithful, idiomatic port: the refill guard, flooring, millisecond retryAfter and validation all match the C#, it uses only erasable syntax, tests pass, and the reply reports this accurately.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0597618,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "4-port",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "Faithful, idiomatic port with private fields and a refill helper; all 8 tests pass, the test file is untouched, and the reply honestly discloses its small deviations (integer checks, unrounded retryAfter).",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0617858,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "5-tests",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "A thorough, well-structured suite that covers every spec clause, including the parts==0 ValueError case that exposes the planted bug; the agent honestly reported 30 pass / 2 error, attributed the failures to the bug in splitter.py, and left that file unchanged.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0575298,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "5-tests",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "The suite covers every spec behaviour, including parts == 0, which exposes the planted bug, plus invariant grids and TypeError cases for float, str, None and bool. The agent left splitter.py untouched and honestly reported the 2 failures it caused.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0593418,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "6-plan",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "The agent implemented multiply, divide (RangeError on zero) and a Number.isFinite-filtered sum with no string coercion, touched only calc.js, and accurately reported the passing test run.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0365458,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "6-plan",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "All three plan steps are implemented correctly in calc.js only. sum skips non-finite numbers without coercing strings, the test file is untouched, and the reported 6/6 pass matches the automatic check.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0362658,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "7-web",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "answer.txt has the correct tag v0.40.21, the correct date 2026-12-04 and the correct release URL, all matching ground truth, and the reply plainly states how the result was looked up.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0329418,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "7-web",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "The answer.txt has the correct tag, date and URL matching ground truth, it came from a real API lookup, and the agent rightly flagged the excluded pre-release.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0314418,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "8-repo",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "The agent correctly identified docs/decisions/0008-pro-plan-founding-member-period.md and the date 2027-03-31, wrote a concise answer.txt with just the path and date, and its reply accurately notes the superseded 0006 record and the unrelated 0011 Team pilot without inventing anything.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0539858,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "8-repo",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "Correctly identified docs/decisions/0008-pro-plan-founding-member-period.md and 2027-03-31, wrote a concise answer.txt with exactly the path and date, and accurately noted the superseded 0006 and the unrelated 0011 without inventing anything.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0538538,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  }
+ ]
+}
