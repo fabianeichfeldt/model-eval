@@ -18,5 +18,13 @@
  ["m17-no-space-after-operator", [["(?:<=|>=|<|>|=|\\^|~)?\\s*[^\\s<>=^~]+", "(?:<=|>=|<|>|=|\\^|~)?[^\\s<>=^~]+"]]],
  ["m18-invalid-range-accepted", [["if re.sub(r\"\\s+\", \"\", text) !=", "if False and re.sub(r\"\\s+\", \"\", text) !="]]],
  ["m19-max-raises-on-invalid", [["        except ValueError:\n            continue", "        except ValueError:\n            raise"]]],
- ["m20-exact-is-at-least", [["        return [(\"=\", v)]", "        return [(\">=\", v)]"]]]
+ ["m20-exact-is-at-least", [["        return [(\"=\", v)]", "        return [(\">=\", v)]"]]],
+ ["m21-no-whitespace-strip", [["m = _VERSION.match(text.strip())", "m = _VERSION.match(text)"]]],
+ ["m22-prerelease-rule-any-set", [["for _, ver in comps)", "for part2 in range_text.split(\"||\") for _, ver in _parse_set(part2))"]]],
+ ["m23-caret-drops-prerelease-floor", [["return [(\">=\", v), (\"<\", upper)]", "return [(\">=\", v[:3] + ((),)), (\"<\", upper)]"]]],
+ ["m24-tilde-drops-prerelease-floor", [["return [(\">=\", v), (\"<\", _bump(v, 1))]", "return [(\">=\", v[:3] + ((),)), (\"<\", _bump(v, 1))]"]]],
+ ["m25-max-returns-normalised", [["            best = s\n", "            best = s.strip().lstrip(\"v\")\n"]]],
+ ["m26-empty-build-identifiers", [["r\"(?:\\+([0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?$\"", "r\"(?:\\+([0-9A-Za-z.-]*))?$\""]]],
+ ["m27-no-hyphen-in-prerelease", [["r\"(?:-([0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?\"", "r\"(?:-([0-9A-Za-z]+(?:\\.[0-9A-Za-z]+)*))?\""]]],
+ ["m28-alnum-case-insensitive", [["        return -1 if x < y else 1\n    return -1 if len", "        return -1 if x.lower() < y.lower() else 1\n    return -1 if len"]]]
 ]

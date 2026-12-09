@@ -115,7 +115,32 @@ class Satisfies(unittest.TestCase):
             satisfies("1.2", "*")
 
 
+class MoreRules(unittest.TestCase):
+    def test_surrounding_whitespace(self):
+        self.assertEqual(parse_version(" 1.2.3\t"), (1, 2, 3, ()))
+
+    def test_hyphen_in_prerelease_identifier(self):
+        self.assertEqual(parse_version("1.0.0-rc-1"), (1, 0, 0, ("rc-1",)))
+
+    def test_empty_build_identifiers_invalid(self):
+        for s in ["1.2.3+", "1.2.3+a..b"]:
+            with self.assertRaises(ValueError, msg=s):
+                parse_version(s)
+
+    def test_prerelease_rule_is_per_set(self):
+        self.assertFalse(satisfies("1.2.3-beta.2", ">=1.0.0 || =1.2.3-beta.9"))
+        self.assertTrue(satisfies("1.2.3-beta.2", ">=1.0.0 || >=1.2.3-beta.1 <1.3.0"))
+
+    def test_caret_and_tilde_keep_prerelease_floor(self):
+        self.assertTrue(satisfies("1.2.3-beta.3", "^1.2.3-beta.2"))
+        self.assertTrue(satisfies("1.2.3-beta.3", "~1.2.3-beta.2"))
+        self.assertFalse(satisfies("1.2.3-beta.1", "^1.2.3-beta.2"))
+
+
 class MaxSatisfying(unittest.TestCase):
+    def test_returns_original_string(self):
+        self.assertEqual(max_satisfying([" 1.1.0", "v1.2.0"], "*"), "v1.2.0")
+
     def test_highest_by_precedence(self):
         self.assertEqual(max_satisfying(["1.2.3", "1.10.0", "1.9.0", "2.0.0"], "^1.0.0"), "1.10.0")
 
