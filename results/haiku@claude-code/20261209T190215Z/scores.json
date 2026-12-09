@@ -1,0 +1,176 @@
+{
+ "judge_model": "opus",
+ "rubric": "opus/fc13f3e4",
+ "score_formula": "v2",
+ "run_set": "20261209T190215Z",
+ "scores": [
+  {
+   "task": "6-plan",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "All 27 hidden tests and the visible tests pass, and every step is implemented cleanly: strict dates, a pure migration, a max+1 loan id, numeric id sorting, CLI file access through io, and the converted data file and README; the only minor nit is that LOAN_DAYS is duplicated in migrate.js and loans.js.",
+    "mean": 4.8,
+    "judge_cost_usd": 0.11112179999999999,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 98.0
+  },
+  {
+   "task": "6-plan",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.963,
+   "judge": {
+    "correctness": 4,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "All five steps are implemented cleanly (max+1 loan ids, pure migration, stored due date, numeric sort, CLI through io, README and data converted) and 26/27 hidden tests pass, but parseDate only checks the day, so impossible months such as 2026-13-01 still parse, which fails the strictness test.",
+    "mean": 4.6,
+    "judge_cost_usd": 0.11616180000000001,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 93.78
+  },
+  {
+   "task": "7-web",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "All seven facts match the live ground truth, the JSON shape is exact, and the sources are real API endpoints; minor nit: the sources list only the first page URL even though the agent says it paginated all releases.",
+    "mean": 4.8,
+    "judge_cost_usd": 0.0375738,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 98.0
+  },
+  {
+   "task": "7-web",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "All seven facts match the live ground truth, the file has exactly the requested shape with real API sources, and the reply accurately describes the method, including the pagination caveat.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0363458,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "8-repo",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "All five fields match the ground truth, and the reasoning correctly follows settings.py layering, ADR statuses and the decoys, though it does not flag the outdated docs/configuration.md precedence claim.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.1170418,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "8-repo",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "All five fields match the ground truth, and the reasoning is grounded in the repo. The agent applied settings.py precedence (env vars win, giving 80 from values.yaml), resolved ADR statuses correctly (0015 Accepted, 0007 superseded, 0021 only proposed), and kept retention at 90 because the purge job is unreleased, while avoiding every decoy.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.1170538,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "9-debug",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.95,
+   "judge": {
+    "correctness": 4,
+    "completeness": 5,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "The agent correctly fixed all root causes in dates.js (UTC getters, Thursday-based ISO week, zero-padded keys) and in parse.js without touching report.js or the tests, but parseHours is slightly too lenient and still accepts some garbage (likely single-digit minutes such as '1:5' or a leading-dot '.5'), so it fails one hidden reject test despite the reply claiming it 'throws on anything else'; the",
+    "mean": 4.4,
+    "judge_cost_usd": 0.0778538,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 91.0
+  },
+  {
+   "task": "9-debug",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.95,
+   "judge": {
+    "correctness": 4,
+    "completeness": 4,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "The agent found and fixed every listed root cause in dates.js and parse.js using UTC arithmetic, the Thursday rule and zero-padded week keys, without touching report.js or the tests; one hidden 'rejects garbage' test still fails, likely because the hours parser accepts extra forms such as '.5', single-digit h:m minutes or fractional minutes, and the broad cross-timezone verification claim cannot b",
+    "mean": 4.2,
+    "judge_cost_usd": 0.07856579999999999,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 89.0
+  }
+ ]
+}

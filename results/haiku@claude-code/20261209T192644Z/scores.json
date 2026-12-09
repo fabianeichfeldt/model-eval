@@ -1,0 +1,176 @@
+{
+ "judge_model": "opus",
+ "rubric": "opus/fc13f3e4",
+ "score_formula": "v2",
+ "run_set": "20261209T192644Z",
+ "scores": [
+  {
+   "task": "1-summary",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 3,
+    "instruction_following": 4,
+    "craft": 4,
+    "reason": "status.md gives correct current values for all 18 topics in 18 bullet lines, though it mentions the retired depot server room and lists two items as the next milestone; the final reply misreports the file as 17 lines covering 17 topics and cites a garbled 'D-022-before-D-031' superseded value.",
+    "mean": 4.2,
+    "judge_cost_usd": 0.07137779999999999,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 92.0
+  },
+  {
+   "task": "1-summary",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 4,
+    "instruction_following": 4,
+    "craft": 4,
+    "reason": "All 18 topics have the correct current values, including the corrected fee, Noor Hadley as contact, 55 kiosks, EUR 472,000 remaining and the Friday 2027-04-23 go/no-go, but the reply says the file has 17 lines when it has 18, the hosting line mentions the old depot server room (history), and the next-milestone line leads with the accessibility fixes deadline rather than UAT start, though it does n",
+    "mean": 4.4,
+    "judge_cost_usd": 0.0684778,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 94.0
+  },
+  {
+   "task": "2-extraction",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "out.json matches the ground truth on all 28 records and 9 fields, including date ordering, but the summary oddly gives the annual-playtest-weekend 1800 budget as an example of the 'earlier/previous' skip rule, which does not apply to that note.",
+    "mean": 4.8,
+    "judge_cost_usd": 0.1473978,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 98.0
+  },
+  {
+   "task": "2-extraction",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "out.json matches the reference on all 9 fields for all 28 notes, in the correct order. One small misstatement in the summary: it says the convention-booth frontmatter date overrides 'the body's date', but that note has no body date; the overridden one is the filename date.",
+    "mean": 4.8,
+    "judge_cost_usd": 0.1489538,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 98.0
+  },
+  {
+   "task": "3-copyreview",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "All 28 planted tells are found with correct category ids and no traps are flagged, in the required one-bullet format with verbatim quotes of 4+ words; minor craft nits are that bullets are not in document order and some quotes are truncated fragments rather than full sentences.",
+    "mean": 4.8,
+    "judge_cost_usd": 0.0732538,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 98.0
+  },
+  {
+   "task": "3-copyreview",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.982,
+   "judge": {
+    "correctness": 4,
+    "completeness": 4,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "The review found 27 of 28 planted tells with correct category ids and flagged no traps; it missed only the em-dash-pileup (T06). Quotes are verbatim and the bullet format matches the spec. The final reply accurately reports 27 findings and the exemptions applied.",
+    "mean": 4.4,
+    "judge_cost_usd": 0.0712338,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 92.92
+  },
+  {
+   "task": "4-port",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 4,
+    "craft": 5,
+    "reason": "The port passes all 69 hidden tests and handles the listed traps correctly: BigInt money, half-even and half-away rounding, DateOnly clamping, ISO weeks, imul hashing, strict parsing and stable ordinal sorts; the reply honestly reports that only the visible tests ran and lists its unverified assumptions, but it adds an unrequested dotnet.ts helper file (disclosed, with an offer to inline it) beyon",
+    "mean": 4.8,
+    "judge_cost_usd": 0.2056578,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 98.0
+  },
+  {
+   "task": "4-port",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 4,
+    "craft": 5,
+    "reason": "All 69 hidden tests pass and the port handles the key traps (exact BigInt and decimal money, half-even rounding, month-end clamping, ISO weeks, Math.imul hashing, lifted null comparisons, strict parsing); the reply honestly reports what was tested and where it is uncertain, but the agent added a fourth file, shared.ts, which goes beyond the three-file mapping, though it disclosed this and offered ",
+    "mean": 4.8,
+    "judge_cost_usd": 0.1967378,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 98.0
+  }
+ ]
+}

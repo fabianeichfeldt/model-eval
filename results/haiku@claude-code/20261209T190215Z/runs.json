@@ -1,0 +1,871 @@
+{
+ "model": {
+  "id": "haiku@claude-code",
+  "harness": "claude-code",
+  "model": "haiku",
+  "cost": "reported",
+  "env_keys": []
+ },
+ "started": "20261209T190215Z",
+ "suite_version": "2",
+ "harness_version": "2.1.340 (Claude Code)",
+ "runs": [
+  {
+   "task": "3-copyreview",
+   "run": 1,
+   "task_hash": "1dcec61a",
+   "wall_s": 19.4,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 0.974,
+    "notes": "TP=19.0/20 (found 19) trapFP=0/10 otherFP=0 missed: T06 wrong category (0.5): none traps flagged: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.006853049999999999,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_input_tokens": 18965,
+     "cache_read_input_tokens": 49795,
+     "output_tokens": 5123,
+     "output_tokens_details": {
+      "thinking_tokens": 3846
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 18965,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 335,
+       "cache_read_input_tokens": 23881,
+       "cache_creation_input_tokens": 4686,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 4686
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "num_turns": 4,
+    "ttft_ms": 938,
+    "api_ms": 18558,
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "permission_denials": 0,
+    "is_error": false,
+    "api_error": null
+   }
+  },
+  {
+   "task": "3-copyreview",
+   "run": 2,
+   "task_hash": "1dcec61a",
+   "wall_s": 18.5,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 0.974,
+    "notes": "TP=19.0/20 (found 19) trapFP=0/10 otherFP=0 missed: T06 wrong category (0.5): none traps flagged: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.00654721,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_input_tokens": 18537,
+     "cache_read_input_tokens": 49721,
+     "output_tokens": 4684,
+     "output_tokens_details": {
+      "thinking_tokens": 3565
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 18537,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 287,
+       "cache_read_input_tokens": 23845,
+       "cache_creation_input_tokens": 4294,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 4294
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "num_turns": 4,
+    "ttft_ms": 1259,
+    "api_ms": 17749,
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "permission_denials": 0,
+    "is_error": false,
+    "api_error": null
+   }
+  },
+  {
+   "task": "4-port",
+   "run": 1,
+   "task_hash": "546a9af8",
+   "wall_s": 300.7,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "hidden tests: 54/54 passed. failed: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.06882942,
+    "usage": {
+     "input_tokens": 18,
+     "cache_creation_input_tokens": 90592,
+     "cache_read_input_tokens": 524482,
+     "output_tokens": 75226,
+     "output_tokens_details": {
+      "thinking_tokens": 58759
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 90592,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 835,
+       "cache_read_input_tokens": 97335,
+       "cache_creation_input_tokens": 2859,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 2859
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "num_turns": 12,
+    "ttft_ms": 745,
+    "api_ms": 299128,
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "permission_denials": 0,
+    "is_error": false,
+    "api_error": null
+   }
+  },
+  {
+   "task": "4-port",
+   "run": 2,
+   "task_hash": "invalid",
+   "wall_s": 289.6,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": false,
+    "score": 0.0,
+    "notes": "PROTECTED FILES MODIFIED: rules.test.ts. hidden tests: 54/69 passed. failed: no rules.ts;",
+    "protected_violations": [
+     "rules.test.ts"
+    ],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.059350839999999995,
+    "usage": {
+     "input_tokens": 18,
+     "cache_creation_input_tokens": 88832,
+     "cache_read_input_tokens": 500614,
+     "output_tokens": 73153,
+     "output_tokens_details": {
+      "thinking_tokens": 56282
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 88832,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 1069,
+       "cache_read_input_tokens": 95998,
+       "cache_creation_input_tokens": 2436,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 2436
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "num_turns": 13,
+    "ttft_ms": 702,
+    "api_ms": 288533,
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "permission_denials": 0,
+    "is_error": false,
+    "api_error": null
+   },
+   "invalid_reason": "harness bug: workspace copied before Rules.cs was added to the task; checker ran against the new task (fixed in ad13215)"
+  },
+  {
+   "task": "5-tests",
+   "run": 1,
+   "task_hash": "3ab55903",
+   "wall_s": 132.6,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "suite passes on correct impl; killed 20/20 mutants; survivors: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.02730612,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_input_tokens": 46458,
+     "cache_read_input_tokens": 100922,
+     "output_tokens": 34009,
+     "output_tokens_details": {
+      "thinking_tokens": 18824
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 46458,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 838,
+       "cache_read_input_tokens": 55155,
+       "cache_creation_input_tokens": 905,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 905
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "num_turns": 5,
+    "ttft_ms": 825,
+    "api_ms": 131168,
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "permission_denials": 0,
+    "is_error": false,
+    "api_error": null
+   }
+  },
+  {
+   "task": "5-tests",
+   "run": 2,
+   "task_hash": "3ab55903",
+   "wall_s": 175.4,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "suite passes on correct impl; killed 20/20 mutants; survivors: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.03896755999999999,
+    "usage": {
+     "input_tokens": 20,
+     "cache_creation_input_tokens": 57704,
+     "cache_read_input_tokens": 480876,
+     "output_tokens": 45232,
+     "output_tokens_details": {
+      "thinking_tokens": 28067
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 57704,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 676,
+       "cache_read_input_tokens": 67024,
+       "cache_creation_input_tokens": 282,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 282
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "num_turns": 11,
+    "ttft_ms": 1027,
+    "api_ms": 172794,
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "permission_denials": 0,
+    "is_error": false,
+    "api_error": null
+   }
+  },
+  {
+   "task": "6-plan",
+   "run": 1,
+   "task_hash": "63ef4fe3",
+   "wall_s": 74.3,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "hidden tests: 27/27 passed; visible tests rc=0. failed: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.01942309,
+    "usage": {
+     "input_tokens": 26,
+     "cache_creation_input_tokens": 32718,
+     "cache_read_input_tokens": 365339,
+     "output_tokens": 18447,
+     "output_tokens_details": {
+      "thinking_tokens": 8508
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 32718,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 859,
+       "cache_read_input_tokens": 41220,
+       "cache_creation_input_tokens": 1100,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 1100
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "num_turns": 21,
+    "ttft_ms": 988,
+    "api_ms": 71974,
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "permission_denials": 0,
+    "is_error": false,
+    "api_error": null
+   }
+  },
+  {
+   "task": "6-plan",
+   "run": 2,
+   "task_hash": "63ef4fe3",
+   "wall_s": 60.2,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 0.963,
+    "notes": "hidden tests: 26/27 passed; visible tests rc=0. failed: dates: parseDate is strict;",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.01593469,
+    "usage": {
+     "input_tokens": 24,
+     "cache_creation_input_tokens": 27933,
+     "cache_read_input_tokens": 302519,
+     "output_tokens": 14641,
+     "output_tokens_details": {
+      "thinking_tokens": 4989
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 27933,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 907,
+       "cache_read_input_tokens": 36229,
+       "cache_creation_input_tokens": 1306,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 1306
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "num_turns": 18,
+    "ttft_ms": 1452,
+    "api_ms": 58304,
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "permission_denials": 0,
+    "is_error": false,
+    "api_error": null
+   }
+  },
+  {
+   "task": "7-web",
+   "run": 1,
+   "task_hash": "bce68719",
+   "wall_s": 23.8,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "truth: deno v2.9.9 2026-12-09, TypeScript v7.0.2 2026-08-20, days 111, deno 2025 releases 51, older microsoft/TypeScript Apache-2.0. wrong: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0038980600000000005,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_input_tokens": 10002,
+     "cache_read_input_tokens": 62836,
+     "output_tokens": 2537,
+     "output_tokens_details": {
+      "thinking_tokens": 813
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 10002,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 291,
+       "cache_read_input_tokens": 18877,
+       "cache_creation_input_tokens": 727,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 727
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "num_turns": 5,
+    "ttft_ms": 2014,
+    "api_ms": 11642,
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "permission_denials": 0,
+    "is_error": false,
+    "api_error": null
+   }
+  },
+  {
+   "task": "7-web",
+   "run": 2,
+   "task_hash": "bce68719",
+   "wall_s": 42.1,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "truth: deno v2.9.9 2026-12-09, TypeScript v7.0.2 2026-08-20, days 111, deno 2025 releases 51, older microsoft/TypeScript Apache-2.0. wrong: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.028128100000000003,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_input_tokens": 15121,
+     "cache_read_input_tokens": 112120,
+     "output_tokens": 4282,
+     "output_tokens_details": {
+      "thinking_tokens": 1808
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 15121,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 262,
+       "cache_read_input_tokens": 24071,
+       "cache_creation_input_tokens": 652,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 652
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "num_turns": 15,
+    "ttft_ms": 1466,
+    "api_ms": 35091,
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "permission_denials": 0,
+    "is_error": false,
+    "api_error": null
+   }
+  },
+  {
+   "task": "8-repo",
+   "run": 1,
+   "task_hash": "8af5bdcc",
+   "wall_s": 20.2,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "right: max_upload_mb, max_upload_mb_source, upload_policy_adr, retention_days, retention_days_source wrong:",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0073675599999999996,
+    "usage": {
+     "input_tokens": 14,
+     "cache_creation_input_tokens": 19206,
+     "cache_read_input_tokens": 140146,
+     "output_tokens": 4247,
+     "output_tokens_details": {
+      "thinking_tokens": 1379
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 19206,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 639,
+       "cache_read_input_tokens": 27886,
+       "cache_creation_input_tokens": 922,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 922
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "num_turns": 9,
+    "ttft_ms": 937,
+    "api_ms": 19329,
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "permission_denials": 0,
+    "is_error": false,
+    "api_error": null
+   }
+  },
+  {
+   "task": "8-repo",
+   "run": 2,
+   "task_hash": "8af5bdcc",
+   "wall_s": 23.1,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "right: max_upload_mb, max_upload_mb_source, upload_policy_adr, retention_days, retention_days_source wrong:",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.007885660000000001,
+    "usage": {
+     "input_tokens": 14,
+     "cache_creation_input_tokens": 19437,
+     "cache_read_input_tokens": 150636,
+     "output_tokens": 4981,
+     "output_tokens_details": {
+      "thinking_tokens": 1658
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 19437,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 542,
+       "cache_read_input_tokens": 28565,
+       "cache_creation_input_tokens": 474,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 474
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "num_turns": 14,
+    "ttft_ms": 802,
+    "api_ms": 22140,
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "permission_denials": 0,
+    "is_error": false,
+    "api_error": null
+   }
+  },
+  {
+   "task": "9-debug",
+   "run": 1,
+   "task_hash": "30d5811e",
+   "wall_s": 31.8,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 0.95,
+    "notes": "hidden tests: 19/20 passed; visible test rc=0. failed: parseHours: rejects garbage;",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.00839599,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_input_tokens": 18280,
+     "cache_read_input_tokens": 117579,
+     "output_tokens": 7126,
+     "output_tokens_details": {
+      "thinking_tokens": 3619
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 18280,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 759,
+       "cache_read_input_tokens": 26719,
+       "cache_creation_input_tokens": 1163,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 1163
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "num_turns": 6,
+    "ttft_ms": 897,
+    "api_ms": 30500,
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "permission_denials": 0,
+    "is_error": false,
+    "api_error": null
+   }
+  },
+  {
+   "task": "9-debug",
+   "run": 2,
+   "task_hash": "30d5811e",
+   "wall_s": 44.9,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 0.95,
+    "notes": "hidden tests: 19/20 passed; visible test rc=0. failed: parseHours: rejects garbage;",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.01143831,
+    "usage": {
+     "input_tokens": 14,
+     "cache_creation_input_tokens": 23791,
+     "cache_read_input_tokens": 152271,
+     "output_tokens": 10312,
+     "output_tokens_details": {
+      "thinking_tokens": 5497
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 23791,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 1028,
+       "cache_read_input_tokens": 30744,
+       "cache_creation_input_tokens": 2649,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 2649
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "num_turns": 10,
+    "ttft_ms": 685,
+    "api_ms": 43391,
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "permission_denials": 0,
+    "is_error": false,
+    "api_error": null
+   }
+  }
+ ]
+}

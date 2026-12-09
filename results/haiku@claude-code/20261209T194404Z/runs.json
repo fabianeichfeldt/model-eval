@@ -1,0 +1,136 @@
+{
+ "model": {
+  "id": "haiku@claude-code",
+  "harness": "claude-code",
+  "model": "haiku",
+  "cost": "reported",
+  "env_keys": []
+ },
+ "started": "20261209T194404Z",
+ "suite_version": "2",
+ "harness_version": "2.1.340 (Claude Code)",
+ "runs": [
+  {
+   "task": "5-tests",
+   "run": 1,
+   "task_hash": "13ae3453",
+   "wall_s": 145.5,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 0.964,
+    "notes": "suite passes on correct impl; killed 27/28 mutants; survivors: prerelease-rule-any-set",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0320027,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_input_tokens": 51844,
+     "cache_read_input_tokens": 185120,
+     "output_tokens": 39563,
+     "output_tokens_details": {
+      "thinking_tokens": 18796
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 51844,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 986,
+       "cache_read_input_tokens": 60105,
+       "cache_creation_input_tokens": 1341,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 1341
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "num_turns": 13,
+    "ttft_ms": 927,
+    "api_ms": 143482,
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "permission_denials": 0,
+    "is_error": false,
+    "api_error": null
+   }
+  },
+  {
+   "task": "5-tests",
+   "run": 2,
+   "task_hash": "13ae3453",
+   "wall_s": 176.0,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 0.929,
+    "notes": "suite passes on correct impl; killed 26/28 mutants; survivors: prerelease-rule-any-set, tilde-drops-prerelease-floor",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.04034530000000001,
+    "usage": {
+     "input_tokens": 24,
+     "cache_creation_input_tokens": 59537,
+     "cache_read_input_tokens": 594600,
+     "output_tokens": 44979,
+     "output_tokens_details": {
+      "thinking_tokens": 20030
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 59537,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 962,
+       "cache_read_input_tokens": 68449,
+       "cache_creation_input_tokens": 690,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 690
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "num_turns": 12,
+    "ttft_ms": 1281,
+    "api_ms": 171502,
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "permission_denials": 0,
+    "is_error": false,
+    "api_error": null
+   }
+  }
+ ]
+}

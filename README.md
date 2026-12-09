@@ -132,8 +132,10 @@ Do not put private data into fixtures: this repo is meant to be public.
 ## Caveats
 
 - **Small n.** 9 tasks x 2 runs per model. Treat differences of a few points as noise; run more `--runs` for close calls.
-- **Calibration.** v2 was calibrated only against Sonnet (should solve nearly everything) and Haiku (should land clearly below
-  the ceiling); see `LEADERBOARD.md`. Local models were not used for calibration, so the floor is untested.
+- **Calibration (2026-12-09, unfinished).** Sonnet 5.5 rates 98.8 and Haiku 5.5 rates 95.5 (see `LEADERBOARD.md`). Two hardening
+  rounds (more traps, synthesis facts, more hidden tests and mutants) barely moved Haiku: on unambiguous, spec-driven tasks of
+  delegated size it is close to Sonnet. The target (Haiku 50-85) is not met; v2 mainly spreads weaker models (long inputs, many
+  hidden checks). Local models were not used for calibration, so the floor is untested.
 - **Judge bias.** One LLM judge (Opus), 5 coarse criteria. It may favour its own style and verbose answers. Scores are comparable only under the same
   rubric version. Auto checks carry 60%; tasks 1 and 3 still check by keyword or quote matching, which a correct but unusually worded answer can miss.
 - **Harness differences.** Results measure model plus harness. `pi` has no web tool, so task 7 is expected to fail there (an agent with Bash and an

@@ -1,0 +1,50 @@
+{
+ "judge_model": "opus",
+ "rubric": "opus/fc13f3e4",
+ "score_formula": "v2",
+ "run_set": "20261209T194404Z",
+ "scores": [
+  {
+   "task": "5-tests",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.964,
+   "judge": {
+    "correctness": 5,
+    "completeness": 4,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "The suite passes on the correct implementation and kills 27/28 mutants, but it misses that the prerelease rule must be confined to the same comparator set. It is well organized and clearly named, though the reply's claim of covering every rule is slightly overstated given that survivor, and the spec-chain test leans on an example list not clearly in the visible spec.",
+    "mean": 4.4,
+    "judge_cost_usd": 0.1041498,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 91.84
+  },
+  {
+   "task": "5-tests",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.929,
+   "judge": {
+    "correctness": 4,
+    "completeness": 4,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "The well-organized unittest suite passes on the correct implementation and kills 26 of 28 mutants, but it misses the same-set-only prerelease rule and the tilde prerelease lower bound, even though the reply claims per-set prerelease coverage, and a few tests pin loosely specified behaviour such as huge integers and Unicode.",
+    "mean": 4.2,
+    "judge_cost_usd": 0.11208979999999999,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 87.74
+  }
+ ]
+}

@@ -108,8 +108,12 @@ def cmd_judge(a):
     out = dict(judge_model=judge_mod.JUDGE_MODEL, rubric=rubric, score_formula=judge_mod.SCORE_FORMULA,
                run_set=ts, scores=[])
     print(f"judging results/{a.model}/{ts} with {rubric}")
+    cur = {name: task_hash(tdir) for name, tdir in tasks.items()}
     for r in doc["runs"]:
         key = (r["task"], r["run"])
+        if r.get("task_hash") != cur.get(r["task"]) and not a.force:
+            print(f"  {r['task']} run {r['run']}: skipped (made with older task fixtures; the leaderboard excludes it)")
+            continue
         if key in done and not a.force:
             c = done[key]  # judge verdict is reused; the run score follows the current formula
             c["run_score"], c["formula"] = judge_mod.run_score(c["auto"], c["judge"]["mean"]), judge_mod.SCORE_FORMULA
