@@ -1,0 +1,340 @@
+{
+ "model": {
+  "id": "qwen4-35b-nvfp4@pi",
+  "harness": "pi",
+  "model": "default",
+  "note": "model 'default' = whatever pi is configured to use; set 'provider'/'model' to pass --provider/--model to pi",
+  "warmup_ollama_model": "qwen4:35b-a3b-nvfp4",
+  "cost": "zero",
+  "env_keys": []
+ },
+ "started": "20261209T195329Z",
+ "suite_version": "2",
+ "harness_version": null,
+ "runs": [
+  {
+   "task": "1-summary",
+   "run": 1,
+   "task_hash": "32caa340",
+   "wall_s": 144.2,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "hit 18/18; missed: none forbidden: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "1-summary",
+   "run": 2,
+   "task_hash": "32caa340",
+   "wall_s": 132.0,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "hit 18/18; missed: none forbidden: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "2-extraction",
+   "run": 1,
+   "task_hash": "f1b29357",
+   "wall_s": 626.3,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "date 28/28 title 28/28 owner 28/28 tags 28/28 status 28/28 superseded_by 28/28 review_date 28/28 budget_eur 28/28 effective_until 28/28 missing=0 extra=0 order_ok=True",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "2-extraction",
+   "run": 2,
+   "task_hash": "f1b29357",
+   "wall_s": 415.2,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "date 28/28 title 28/28 owner 28/28 tags 28/28 status 28/28 superseded_by 28/28 review_date 28/28 budget_eur 28/28 effective_until 28/28 missing=0 extra=0 order_ok=True",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "3-copyreview",
+   "run": 1,
+   "task_hash": "ed88144a",
+   "wall_s": 304.0,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "TP=28.0/28 (found 28) trapFP=0/16 otherFP=0 missed: none wrong category (0.5): none traps flagged: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "3-copyreview",
+   "run": 2,
+   "task_hash": "ed88144a",
+   "wall_s": 121.6,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "TP=28.0/28 (found 28) trapFP=0/16 otherFP=0 missed: none wrong category (0.5): none traps flagged: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "4-port",
+   "run": 1,
+   "task_hash": "f8404569",
+   "wall_s": 900.0,
+   "exit_code": -9,
+   "timed_out": true,
+   "auto": {
+    "passed": false,
+    "score": 0.0,
+    "notes": "hidden tests: 0/69 passed. failed: no billing.ts; no statements.ts; no rules.ts;",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "4-port",
+   "run": 2,
+   "task_hash": "f8404569",
+   "wall_s": 900.0,
+   "exit_code": -9,
+   "timed_out": true,
+   "auto": {
+    "passed": true,
+    "score": 0.913,
+    "notes": "hidden tests: 63/69 passed. failed: renderLine: fixed-width layout;shortCode: Substring throws instead of clamping;parseQuantity: rejects what int.Parse rejects;totalUnits: Sum over int is checked;share: invariant P1 format;isPostcode: .NET \\d is Unicode and $ allows a final newline;",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "5-tests",
+   "run": 1,
+   "task_hash": "13ae3453",
+   "wall_s": 341.9,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 0.893,
+    "notes": "suite passes on correct impl; killed 25/28 mutants; survivors: prerelease-rule-any-set, tilde-drops-prerelease-floor, max-returns-normalised",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "5-tests",
+   "run": 2,
+   "task_hash": "13ae3453",
+   "wall_s": 424.2,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 0.893,
+    "notes": "suite passes on correct impl; killed 25/28 mutants; survivors: prerelease-rule-any-set, tilde-drops-prerelease-floor, max-returns-normalised",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "6-plan",
+   "run": 1,
+   "task_hash": "63ef4fe3",
+   "wall_s": 270.0,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "hidden tests: 27/27 passed; visible tests rc=0. failed: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "6-plan",
+   "run": 2,
+   "task_hash": "63ef4fe3",
+   "wall_s": 213.1,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "hidden tests: 27/27 passed; visible tests rc=0. failed: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "7-web",
+   "run": 1,
+   "task_hash": "bce68719",
+   "wall_s": 50.6,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "truth: deno v2.9.9 2026-12-09, TypeScript v7.0.2 2026-08-20, days 111, deno 2025 releases 51, older microsoft/TypeScript Apache-2.0. wrong: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "7-web",
+   "run": 2,
+   "task_hash": "bce68719",
+   "wall_s": 52.9,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "truth: deno v2.9.9 2026-12-09, TypeScript v7.0.2 2026-08-20, days 111, deno 2025 releases 51, older microsoft/TypeScript Apache-2.0. wrong: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "8-repo",
+   "run": 1,
+   "task_hash": "8af5bdcc",
+   "wall_s": 101.3,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "right: max_upload_mb, max_upload_mb_source, upload_policy_adr, retention_days, retention_days_source wrong:",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "8-repo",
+   "run": 2,
+   "task_hash": "8af5bdcc",
+   "wall_s": 77.0,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "right: max_upload_mb, max_upload_mb_source, upload_policy_adr, retention_days, retention_days_source wrong:",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "9-debug",
+   "run": 1,
+   "task_hash": "30d5811e",
+   "wall_s": 297.2,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 0.95,
+    "notes": "hidden tests: 19/20 passed; visible test rc=0. failed: parseHours: rejects garbage;",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "9-debug",
+   "run": 2,
+   "task_hash": "30d5811e",
+   "wall_s": 223.3,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 0.95,
+    "notes": "hidden tests: 19/20 passed; visible test rc=0. failed: parseHours: rejects garbage;",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  }
+ ]
+}

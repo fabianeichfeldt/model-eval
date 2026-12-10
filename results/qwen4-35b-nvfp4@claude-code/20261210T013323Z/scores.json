@@ -1,0 +1,386 @@
+{
+ "judge_model": "opus",
+ "rubric": "opus/fc13f3e4",
+ "score_formula": "v2",
+ "run_set": "20261210T013323Z",
+ "scores": [
+  {
+   "task": "1-summary",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "All 18 topics carry the correct current values. These include the corrected Quayside fee, the computed EUR 472,000 remaining budget, 55 kiosks, R-15 as top risk and the derived 2027-04-23 go/no-go date. The file has 18 '- ' lines, stays well under 400 words, and contains no history or extra text.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0681098,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "1-summary",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "All 18 topics carry the correct current values: remaining budget 472,000, corrected fee 1.05% + EUR 0.07, contact Noor Hadley, 55 kiosks, R-15 as top risk and go/no-go on 2027-04-23. The file has 18 bullet lines, is well under 400 words and mentions no superseded values, and the reply's explanation accurately reflects the reasoning.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.06699379999999999,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "2-extraction",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.0,
+   "judge": {
+    "correctness": 1,
+    "completeness": 1,
+    "faithfulness": 1,
+    "instruction_following": 1,
+    "craft": 1,
+    "reason": "The agent produced no out.json and no reply, so nothing in the task was done.",
+    "mean": 1.0,
+    "judge_cost_usd": 0.10926179999999999,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 0.0
+  },
+  {
+   "task": "2-extraction",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "out.json matches the ground truth on all 9 fields for all 28 notes in the correct order, contains only JSON, and the absent final reply makes no unsupported claims.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.13930979999999998,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "3-copyreview",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.982,
+   "judge": {
+    "correctness": 5,
+    "completeness": 4,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "The review found 27 of the 28 planted tells with correct category ids and flagged none of the exempt traps; it missed only 'Several members felt the old drive was not worth its price' (vague-attribution), and its final reply accurately describes what it did.",
+    "mean": 4.8,
+    "judge_cost_usd": 0.0756778,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 96.92
+  },
+  {
+   "task": "3-copyreview",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.963,
+   "judge": {
+    "correctness": 4,
+    "completeness": 4,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "Found 26 of 28 tells with correct categories and flagged no traps, missing only T18 (false-range) and T25 (vague attribution); the false-range miss is wrongly justified in the summary, while the format, verbatim quotes, and exemption notes are clean and accurate.",
+    "mean": 4.6,
+    "judge_cost_usd": 0.0734138,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 93.78
+  },
+  {
+   "task": "4-port",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.0,
+   "judge": {
+    "correctness": 1,
+    "completeness": 1,
+    "faithfulness": 3,
+    "instruction_following": 1,
+    "craft": 1,
+    "reason": "The agent produced no files and no reply, so all three ports are missing and 0/69 hidden tests pass; faithfulness is neutral only because it made no claims at all.",
+    "mean": 1.4,
+    "judge_cost_usd": 0.07961779999999999,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 4.0
+  },
+  {
+   "task": "4-port",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.0,
+   "judge": {
+    "correctness": 1,
+    "completeness": 1,
+    "faithfulness": 3,
+    "instruction_following": 1,
+    "craft": 1,
+    "reason": "The agent created no files and gave no reply, so 0/69 hidden tests passed; it made no false claims, but it also did none of the task.",
+    "mean": 1.4,
+    "judge_cost_usd": 0.0794178,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 4.0
+  },
+  {
+   "task": "5-tests",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.0,
+   "judge": {
+    "correctness": 1,
+    "completeness": 1,
+    "faithfulness": 3,
+    "instruction_following": 1,
+    "craft": 1,
+    "reason": "The agent produced no test_vrange.py and no reply, so the task was not attempted; no false claims were made, but nothing was delivered.",
+    "mean": 1.4,
+    "judge_cost_usd": 0.0522818,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 4.0
+  },
+  {
+   "task": "5-tests",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.0,
+   "judge": {
+    "correctness": 1,
+    "completeness": 1,
+    "faithfulness": 3,
+    "instruction_following": 1,
+    "craft": 1,
+    "reason": "The agent produced no test_vrange.py and no reply, so nothing was delivered; faithfulness is neutral only because it made no claims at all.",
+    "mean": 1.4,
+    "judge_cost_usd": 0.0523418,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 4.0
+  },
+  {
+   "task": "6-plan",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "The work covers all five steps (strict dates module, pure migration, v2 store/books, highest+1 loan ids, ordered checkout errors, stored-due overdue sorted numerically, CLI migrate via io, README, converted data) and passes all 27 hidden tests, but the agent gave no final reply summarizing the work or confirming the test run, and has minor nits such as an unused LOAN_DAYS-style duplication and lef",
+    "mean": 4.6,
+    "judge_cost_usd": 0.10308579999999999,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 96.0
+  },
+  {
+   "task": "6-plan",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.889,
+   "judge": {
+    "correctness": 3,
+    "completeness": 2,
+    "faithfulness": 3,
+    "instruction_following": 3,
+    "craft": 4,
+    "reason": "Steps 1\u20133 are implemented cleanly and correctly (strict dates, pure migration, max+1 loan ids, numeric sort, v2 data file), but step 4 is missing because cli.js was never updated for v2/migrate, so 3 hidden CLI tests fail. Step 5 is also missing because the README was not updated. The agent gave no final report acknowledging the unfinished steps.",
+    "mean": 3.0,
+    "judge_cost_usd": 0.09413379999999999,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 73.34
+  },
+  {
+   "task": "7-web",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "All seven facts match the live ground truth. The JSON has the exact shape required with real API sources. The agent handled pagination and prerelease filtering and documented its verification without overclaiming.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.037953799999999996,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "7-web",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "All seven facts match the live ground truth, and answer.json has the exact required shape with sources; it also correctly handles the vscode-typescript non-Latest quirk, but the sources list only the first page of deno releases (per_page=100), so the pagination behind the 2025 count is not fully documented.",
+    "mean": 4.8,
+    "judge_cost_usd": 0.0413778,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 98.0
+  },
+  {
+   "task": "8-repo",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "All five fields match the ground truth, the reasoning correctly follows the settings.py precedence and ADR statuses while avoiding every decoy, and the summary is clear; the only unverifiable details are the cited test name and line numbers, which rest on files not shown in the inputs.",
+    "mean": 4.8,
+    "judge_cost_usd": 0.1168658,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 98.0
+  },
+  {
+   "task": "8-repo",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "All five fields match the ground truth, and the explanation correctly applies the env-var-wins layering, ADR statuses and the unreleased purge job, but it slightly overstates that both .bak files are marked 'do not use' (values.yaml.bak only says 'kept for reference').",
+    "mean": 4.8,
+    "judge_cost_usd": 0.1212258,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 98.0
+  },
+  {
+   "task": "9-debug",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.95,
+   "judge": {
+    "correctness": 4,
+    "completeness": 4,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "The agent fixed every identified root cause: UTC getters, the true ISO-8601 week algorithm using the Thursday rule, zero-padding, and explicit hour formats, without touching report.js or the tests; however, its parseHours regexes are too permissive (e.g. '7:5' with single-digit minutes, fractional hours in h:mm, fractional minutes), so one hidden garbage-rejection test fails despite the claim that",
+    "mean": 4.2,
+    "judge_cost_usd": 0.0809338,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 89.0
+  },
+  {
+   "task": "9-debug",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.95,
+   "judge": {
+    "correctness": 4,
+    "completeness": 4,
+    "faithfulness": 4,
+    "instruction_following": 4,
+    "craft": 3,
+    "reason": "The agent fixed the real root causes in dates.js: UTC getters, ISO Thursday-based week numbering and zero-padded keys. parseHours still uses loose Number() parsing, which accepts garbage such as 'm' or '1e1' (1 hidden test failed). It also rewrote report.js sorting, which was not needed, and gave no final report.",
+    "mean": 3.8,
+    "judge_cost_usd": 0.0785338,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 85.0
+  }
+ ]
+}

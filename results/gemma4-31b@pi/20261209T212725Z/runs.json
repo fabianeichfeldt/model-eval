@@ -1,0 +1,340 @@
+{
+ "model": {
+  "id": "gemma4-31b@pi",
+  "harness": "pi",
+  "provider": "ollama",
+  "model": "gemma4:31b",
+  "warmup_ollama_model": "gemma4:31b",
+  "cost": "zero",
+  "env_keys": []
+ },
+ "started": "20261209T212725Z",
+ "suite_version": "2",
+ "harness_version": null,
+ "runs": [
+  {
+   "task": "1-summary",
+   "run": 1,
+   "task_hash": "32caa340",
+   "wall_s": 900.1,
+   "exit_code": -9,
+   "timed_out": true,
+   "auto": {
+    "passed": false,
+    "score": 0.0,
+    "notes": "status.md missing or unreadable",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "1-summary",
+   "run": 2,
+   "task_hash": "32caa340",
+   "wall_s": 900.0,
+   "exit_code": -9,
+   "timed_out": true,
+   "auto": {
+    "passed": false,
+    "score": 0.0,
+    "notes": "status.md missing or unreadable",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "2-extraction",
+   "run": 1,
+   "task_hash": "f1b29357",
+   "wall_s": 900.0,
+   "exit_code": -9,
+   "timed_out": true,
+   "auto": {
+    "passed": false,
+    "score": 0.0,
+    "notes": "out.json missing or invalid: FileNotFoundError",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "2-extraction",
+   "run": 2,
+   "task_hash": "f1b29357",
+   "wall_s": 900.0,
+   "exit_code": -9,
+   "timed_out": true,
+   "auto": {
+    "passed": false,
+    "score": 0.0,
+    "notes": "out.json missing or invalid: FileNotFoundError",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "3-copyreview",
+   "run": 1,
+   "task_hash": "ed88144a",
+   "wall_s": 779.0,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 0.963,
+    "notes": "TP=26.0/28 (found 26) trapFP=0/16 otherFP=0 missed: T11,T26 wrong category (0.5): none traps flagged: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "3-copyreview",
+   "run": 2,
+   "task_hash": "ed88144a",
+   "wall_s": 533.5,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 0.914,
+    "notes": "TP=24.0/28 (found 24) trapFP=0/16 otherFP=1 missed: T10,T15,T25,T26 wrong category (0.5): none traps flagged: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "4-port",
+   "run": 1,
+   "task_hash": "f8404569",
+   "wall_s": 900.1,
+   "exit_code": -9,
+   "timed_out": true,
+   "auto": {
+    "passed": false,
+    "score": 0.0,
+    "notes": "hidden tests: 0/69 passed. failed: no billing.ts; no statements.ts; no rules.ts;",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "4-port",
+   "run": 2,
+   "task_hash": "f8404569",
+   "wall_s": 900.1,
+   "exit_code": -9,
+   "timed_out": true,
+   "auto": {
+    "passed": false,
+    "score": 0.391,
+    "notes": "hidden tests: 27/69 passed. failed: prorateCents: banker's rounding (half to even);prorateCents: negative halves round to even;unusedCreditCents: rounds the used part, not the unused part;dailyRateCents: integer division truncates toward zero;applyDiscount: truncation toward zero for credits;taxCents: midpoint away from zero; no statements.ts; no rules.ts;",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "5-tests",
+   "run": 1,
+   "task_hash": "13ae3453",
+   "wall_s": 900.1,
+   "exit_code": -9,
+   "timed_out": true,
+   "auto": {
+    "passed": false,
+    "score": 0.0,
+    "notes": "no test_vrange.py",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "5-tests",
+   "run": 2,
+   "task_hash": "13ae3453",
+   "wall_s": 900.1,
+   "exit_code": -9,
+   "timed_out": true,
+   "auto": {
+    "passed": false,
+    "score": 0.0,
+    "notes": "no test_vrange.py",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "6-plan",
+   "run": 1,
+   "task_hash": "63ef4fe3",
+   "wall_s": 900.0,
+   "exit_code": -9,
+   "timed_out": true,
+   "auto": {
+    "passed": true,
+    "score": 0.963,
+    "notes": "hidden tests: 26/27 passed; visible tests rc=0. failed: dates: parseDate is strict;",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "6-plan",
+   "run": 2,
+   "task_hash": "63ef4fe3",
+   "wall_s": 897.0,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 0.963,
+    "notes": "hidden tests: 26/27 passed; visible tests rc=0. failed: dates: parseDate is strict;",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "7-web",
+   "run": 1,
+   "task_hash": "bce68719",
+   "wall_s": 900.1,
+   "exit_code": -9,
+   "timed_out": true,
+   "auto": {
+    "passed": false,
+    "score": 0.0,
+    "notes": "answer.json missing or invalid: FileNotFoundError",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "7-web",
+   "run": 2,
+   "task_hash": "bce68719",
+   "wall_s": 884.4,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "truth: deno v2.9.9 2026-12-09, TypeScript v7.0.2 2026-08-20, days 111, deno 2025 releases 51, older microsoft/TypeScript Apache-2.0. wrong: none",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "8-repo",
+   "run": 1,
+   "task_hash": "8af5bdcc",
+   "wall_s": 495.4,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": false,
+    "score": 0.0,
+    "notes": "answer.json missing or invalid: FileNotFoundError",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "8-repo",
+   "run": 2,
+   "task_hash": "8af5bdcc",
+   "wall_s": 400.5,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 1.0,
+    "notes": "right: max_upload_mb, max_upload_mb_source, upload_policy_adr, retention_days, retention_days_source wrong:",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "9-debug",
+   "run": 1,
+   "task_hash": "30d5811e",
+   "wall_s": 828.0,
+   "exit_code": 0,
+   "timed_out": false,
+   "auto": {
+    "passed": true,
+    "score": 0.9,
+    "notes": "hidden tests: 18/20 passed; visible test rc=0. failed: isoWeekday in UTC;parseHours: rejects garbage;",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "task": "9-debug",
+   "run": 2,
+   "task_hash": "30d5811e",
+   "wall_s": 900.1,
+   "exit_code": -9,
+   "timed_out": true,
+   "auto": {
+    "passed": false,
+    "score": 0.44,
+    "notes": "hidden tests: 11/20 passed; visible test rc=1. failed: isoWeek: mid-year;isoWeek: early January belongs to the previous year;isoWeek: late December belongs to the next year;isoWeek: 53-week years;isoWeek: leap year end;weekKey pads the week;parseHours: rejects garbage;weeklyTotals: weeks spanning the year end are merged and sorted;formatReport end to end;",
+    "protected_violations": [],
+    "graded": true
+   },
+   "meta": {
+    "cost_usd": 0.0
+   }
+  }
+ ]
+}

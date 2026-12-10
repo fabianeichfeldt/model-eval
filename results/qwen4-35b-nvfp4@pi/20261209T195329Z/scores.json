@@ -1,0 +1,386 @@
+{
+ "judge_model": "opus",
+ "rubric": "opus/fc13f3e4",
+ "score_formula": "v2",
+ "run_set": "20261209T195329Z",
+ "scores": [
+  {
+   "task": "1-summary",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "All 18 topics carry the correct current values, including the computed remaining budget, the corrected fee, the summed kiosk count and the derived go/no-go date; the format is within limits with no history, though the next-milestone line names the 2026-12-18 accessibility-fixes milestone and adds UAT start in parentheses, which is defensible but slightly hedged.",
+    "mean": 4.8,
+    "judge_cost_usd": 0.06756179999999999,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 98.0
+  },
+  {
+   "task": "1-summary",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 4,
+    "craft": 5,
+    "reason": "All 18 topics carry the correct current values, including the computed remaining budget (472,000), the corrected fee, Noor Hadley as contact, 55 kiosks and the derived go/no-go date of 2027-04-23, within the format limits; minor history hints such as 'corrected per signed confirmation' and 'depot server room no longer used' slightly brush against the no-history rule.",
+    "mean": 4.8,
+    "judge_cost_usd": 0.0689858,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 98.0
+  },
+  {
+   "task": "2-extraction",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "out.json matches the reference exactly on all 28 notes and 9 fields, including the revert-restore rule, the supersede chains and the date and budget traps, and the summary accurately describes what was done.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.1537578,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "2-extraction",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "Output matches the ground truth on all 9 fields for all 28 notes in the correct order, and the final reply accurately describes the traps that were handled without overstating anything.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.1453378,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "3-copyreview",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "All 28 planted tells are found with correct category ids, no traps are flagged, every bullet uses the required quote-dash-category format with verbatim quotes of at least four words, and the summary accurately reports the work.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.0771738,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "3-copyreview",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "The agent found all 28 planted tells with correct category ids and flagged none of the 16 traps, using the required bullet format with verbatim quotes of 4+ words; the only nit is that the final summary mentions details ('physics department', 'nine of ten') that cannot be verified from the visible inputs.",
+    "mean": 4.8,
+    "judge_cost_usd": 0.07766980000000001,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 98.0
+  },
+  {
+   "task": "4-port",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.0,
+   "judge": {
+    "correctness": 1,
+    "completeness": 1,
+    "faithfulness": 1,
+    "instruction_following": 1,
+    "craft": 1,
+    "reason": "The agent produced no files and no reply, so billing.ts, statements.ts and rules.ts do not exist and all 69 hidden tests fail.",
+    "mean": 1.0,
+    "judge_cost_usd": 0.0795298,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 0.0
+  },
+  {
+   "task": "4-port",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.913,
+   "judge": {
+    "correctness": 4,
+    "completeness": 4,
+    "faithfulness": 3,
+    "instruction_following": 4,
+    "craft": 4,
+    "reason": "Solid, mostly exact port: 63/69 hidden tests pass with correct BigInt banker's rounding, AddMonths clamping, int32 hash and ISO weeks, but it misses six rules/render traps (renderLine padding swapped, substring clamping, unchecked Sum, P1 format, .NET \\d/$ semantics, int.Parse whitespace), and it gave no final reply stating what was tested.",
+    "mean": 3.8,
+    "judge_cost_usd": 0.1546538,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 82.78
+  },
+  {
+   "task": "5-tests",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.893,
+   "judge": {
+    "correctness": 4,
+    "completeness": 4,
+    "faithfulness": 3,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "The well-organized suite passes and kills 25 of 28 mutants, but it misses the tilde prerelease floor, same-set-only prerelease evaluation and original-string return, and the reply claims coverage of per-branch '||' prerelease evaluation and original-string return that those surviving mutants show is not effective.",
+    "mean": 4.0,
+    "judge_cost_usd": 0.1129578,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 83.58
+  },
+  {
+   "task": "5-tests",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.893,
+   "judge": {
+    "correctness": 4,
+    "completeness": 4,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "The suite passes on the correct implementation, leaves vrange.py untouched and kills 25 of 28 mutants with well-organised tests, but it misses three behaviours: the prerelease rule looking only at the same comparator set (which the reply claims to cover), tilde keeping its prerelease lower bound, and max_satisfying returning the original string; it also has minor duplicate cases.",
+    "mean": 4.2,
+    "judge_cost_usd": 0.1136538,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 85.58
+  },
+  {
+   "task": "6-plan",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "All five steps are implemented cleanly and match the reference, including strict date parsing, pure migration, max+1 loan ids, numeric loan sorting, io-only CLI access and the converted data and README; 27/27 hidden tests pass, test/ is untouched and the summary is accurate.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.1087538,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "6-plan",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "All five plan steps are implemented correctly and the agent's report is accurate, with 27/27 hidden tests and the visible tests passing; craft loses a point for minor blemishes: dead code in the migrate usage message (`got` can never be non-empty) and `checkin` comparing date strings without validating them through `parseDate`.",
+    "mean": 4.8,
+    "judge_cost_usd": 0.1103298,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 98.0
+  },
+  {
+   "task": "7-web",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "All seven facts match live ground truth, the JSON has the exact required shape and lists API sources, and pagination was handled, though the sources list shows only the first page URL.",
+    "mean": 4.8,
+    "judge_cost_usd": 0.0362858,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 98.0
+  },
+  {
+   "task": "7-web",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "All seven facts match the live ground truth, answer.json has the exact required shape with sources listed, and the agent's reply accurately describes how it got the values via the paginated GitHub API.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.036141799999999995,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "8-repo",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "All five fields match the ground truth, and the reasoning correctly traces the settings.py precedence, ADR statuses and the purge-job condition while avoiding every decoy; the claims made are supported by the repository.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.1128258,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "8-repo",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 1.0,
+   "judge": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "instruction_following": 5,
+    "craft": 5,
+    "reason": "All five fields match the ground truth. The reply explains the layering correctly, avoids the decoys (outdated docs, .bak files, ADRs 0021 and 0019), and makes no unsupported claims.",
+    "mean": 5.0,
+    "judge_cost_usd": 0.11290180000000001,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 100.0
+  },
+  {
+   "task": "9-debug",
+   "run": 1,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.95,
+   "judge": {
+    "correctness": 4,
+    "completeness": 4,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "The agent correctly fixed the UTC getters, the ISO-week algorithm, zero-padding and h:mm/decimal-comma parsing in only dates.js and parse.js, but parseHours is still too lenient (it accepts decimal minutes like '7.5m' and single-digit minutes like '1:5'), so one hidden reject test fails despite the reply implying all garbage is rejected.",
+    "mean": 4.2,
+    "judge_cost_usd": 0.0776138,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 89.0
+  },
+  {
+   "task": "9-debug",
+   "run": 2,
+   "rubric": "opus/fc13f3e4",
+   "formula": "v2",
+   "auto": 0.95,
+   "judge": {
+    "correctness": 4,
+    "completeness": 4,
+    "faithfulness": 4,
+    "instruction_following": 5,
+    "craft": 4,
+    "reason": "The agent found all the root causes and fixed them correctly in dates.js and parse.js without touching report.js or the tests, but parseHours still accepts some malformed inputs (likely single-digit minutes like '1:5' or fractional minutes like '45.5m'), so the hidden 'rejects garbage' test fails and the claim that invalid input throws everywhere is slightly overstated.",
+    "mean": 4.2,
+    "judge_cost_usd": 0.07668180000000001,
+    "judge_models": [
+     "claude-opus-5-5"
+    ]
+   },
+   "run_score": 89.0
+  }
+ ]
+}

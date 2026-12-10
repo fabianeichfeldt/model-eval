@@ -8,6 +8,9 @@ Current judge/rubric version: `opus/fc13f3e4`. Only runs made with current task 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | `sonnet@claude-code` | **98.8** | 9/9 | 18 | 100% | 20 | 0.1515 | 98 | 100 | 100 | 98 | 97 | 98 | 98 | 100 | 100 | opus/fc13f3e4 |
 | 2 | `haiku@claude-code` | **95.5** | 9/9 | 18 | 100% | 44 | 0.0319 | 93 | 98 | 95 | 98 | 90 | 96 | 99 | 100 | 90 | opus/fc13f3e4 |
+| 3 | `qwen4-35b-nvfp4@pi` | **90.0** | 9/9 | 18 | 94% | 247 | 0.0000 | 98 | 100 | 99 | 41 | 85 | 99 | 99 | 100 | 89 | opus/fc13f3e4 |
+| 4 | `qwen4-35b-nvfp4@claude-code` | **69.1** | 9/9 | 18 | 72% | 780 | 0.0000 | 100 | 50 | 95 | 4 | 4 | 85 | 99 | 98 | 87 | opus/fc13f3e4 |
+| 5 | `gemma4-31b@pi` | **41.6** | 9/9 | 18 | 39% | 900 | 0.0000 | 2 | 4 | 88 | 16 | 4 | 91 | 51 | 58 | 60 | opus/fc13f3e4 |
 
 \* rating covers only the tasks listed under Tasks; compare full-coverage models only.
 
